@@ -11,15 +11,12 @@
 </head>
 <body class="auth-page">
 
-<!-- Logo Superior -->
 <a href="login.html" class="auth-logo auth-logo--derecha">
   <img src="img/logo.png" alt="TheSpot" class="auth-logo__img">
 </a>
 
-<!-- Contenedor Principal -->
 <main class="auth-container auth-container--registro">
 
-  <!-- Panel Izquierdo Curvo (Escritorio) -->
   <section class="auth-card auth-card--welcome-left">
     <div class="welcome-content">
       <h2 class="welcome-title">¿Ya cuentas con una cuenta?</h2>
@@ -29,14 +26,12 @@
     </div>
   </section>
 
-  <!-- Formulario Derecho: Registro -->
   <section class="auth-card auth-card--registro">
     <div class="auth-title-wrapper">
       <a href="login.html" class="btn-regresar-movil" aria-label="Volver">←</a>
       <h1 class="auth-title">Registro</h1>
     </div>
 
-    <!-- registro.js manda POST /api/usuarios con fetch. -->
     <form id="formRegistro" class="auth-form" novalidate>
       <div class="grupo-form">
         <p id="errorRegistro" class="texto-error" role="alert" hidden></p>
@@ -57,7 +52,6 @@
         Crear Cuenta
       </button>
 
-      <!-- Enlace alternativo para versión móvil -->
       <div class="auth-mobile-switch">
         <span>¿Ya cuentas con una cuenta?</span>
         <a href="login.html" class="auth-mobile-link">Inicia sesión</a>
