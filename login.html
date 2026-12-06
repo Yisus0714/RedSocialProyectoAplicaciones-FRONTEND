@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Spot - Iniciar Sesión</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+<!-- Logo Superior Izquierdo -->
+<a href="login.html" class="auth-logo">
+    <img src="img/logo.png" alt="TheSpot" class="auth-logo__img">
+</a>
+
+<!-- Contenedor Principal Split Screen -->
+<main class="auth-container">
+
+    <!-- Formulario Izquierdo: Iniciar Sesión -->
+    <section class="auth-card auth-card--login">
+        <h1 class="auth-title">Iniciar Sesión</h1>
+
+        <!-- login.js manda POST /api/sesiones con fetch y guarda el token. -->
+        <form id="formLogin" class="auth-form" novalidate>
+            <p id="errorLogin" class="texto-error" role="alert" hidden></p>
+            <p id="avisoLogin" role="status" hidden></p>
+
+            <div class="grupo-form">
+                <input type="text" id="username" name="username" autocomplete="username" aria-label="Usuario" class="campo campo--rosa auth-input" placeholder="Usuario" required autofocus>
+            </div>
+
+            <div class="grupo-form">
+                <input type="password" id="password" name="password" autocomplete="current-password" aria-label="Contraseña" class="campo campo--rosa auth-input" placeholder="Contraseña" required>
+            </div>
+
+            <button type="submit" class="btn auth-btn-submit">
+                Iniciar Sesión
+            </button>
+
+            <!-- Enlace alternativo para versión móvil -->
+            <div class="auth-mobile-switch">
+                <span>¿No cuentas con una cuenta aún?</span>
+                <a href="registro.html" class="auth-mobile-link">Regístrate aquí</a>
+            </div>
+        </form>
+    </section>
+
+    <!-- Panel Derecho Curvo: Registro (Escritorio) -->
+    <section class="auth-card auth-card--welcome">
+        <div class="welcome-content">
+            <h2 class="welcome-title">¡Bienvenidos!</h2>
+            <p class="welcome-text">
+                Registre su información personal para disfrutar las funciones de nuestro sitio
+            </p>
+            <a href="registro.html" class="btn auth-btn-register">
+                Registrate Aquí
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

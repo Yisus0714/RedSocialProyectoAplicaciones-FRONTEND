@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Spot - Mi Perfil</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/feed.css">
+    <link rel="stylesheet" href="css/catalogo.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/configuracion.css">
+    <link rel="stylesheet" href="css/modal-usuario.css">
+</head>
+<body>
+
+<!-- Header Superior Reutilizable -->
+<header class="header-feed header-catalogo header-perfil header-configuracion">
+    <div class="header-feed__contenido header-catalogo__contenido header-perfil__contenido header-configuracion__contenido">
+        <a href="index.html" class="header-feed__logo">
+            <img src="img/logo.png" alt="TheSpot" class="header-feed__logo-img">
+        </a>
+
+        <!-- Navegacion Escritorio / Tableta -->
+        <nav class="header-feed__nav header-catalogo__nav header-perfil__nav header-configuracion__nav">
+            <a href="index.html" class="header-feed__link">Inicio</a>
+            <a href="catalogo.html" class="header-feed__link">Catálogo</a>
+            <a href="perfil.html" class="header-feed__link header-feed__link--activo">Mi Perfil</a>
+            <a href="login.html" class="header-feed__link" data-cerrar-sesion>Cerrar sesión</a>
+
+            <a href="perfil.html" class="header-feed__avatar-btn">
+                <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                </svg>
+            </a>
+        </nav>
+
+        <!-- Boton Hamburguesa Movil -->
+        <button type="button" class="btn-menu-movil" id="btnMenuMovilGlobal" aria-label="Abrir menú">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#000000" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Menu Desplegable Borgoña Movil -->
+    <nav class="menu-movil-desplegable" id="menuMovilDesplegableGlobal">
+        <a href="index.html" class="menu-movil__link">Inicio</a>
+        <a href="catalogo.html" class="menu-movil__link">Catálogo</a>
+        <a href="perfil.html" class="menu-movil__link menu-movil__link--activo">Mi Perfil</a>
+        <a href="login.html" class="menu-movil__link" data-cerrar-sesion>Cerrar sesión</a>
+    </nav>
+</header>
+
+<!-- Contenido del Perfil -->
+<main class="contenedor-perfil">
+
+    <!-- Header Tarjeta de Usuario -->
+    <section class="tarjeta-perfil-header">
+        <div class="perfil-avatar-wrapper">
+            <svg class="avatar avatar--profile" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+            </svg>
+            <button type="button" class="btn-agregar-avatar" title="Cambiar foto">+</button>
+        </div>
+
+        <div class="perfil-datos">
+            <div class="perfil-nombre-row">
+                <h1 class="perfil-nombre-completo" id="perfilNombre"></h1>
+                <a href="configuracion.html" class="btn-configuracion" title="Ajustes">⚙</a>
+            </div>
+            <span class="perfil-username" id="perfilUsername"></span>
+
+            <div class="perfil-estadisticas">
+                <div class="stat-box">
+                    <strong>20</strong>
+                    <span>Reseñas</span>
+                </div>
+                <div class="stat-box">
+                    <strong>40</strong>
+                    <span>Seguidores</span>
+                </div>
+                <div class="stat-box">
+                    <strong>25</strong>
+                    <span>Seguidos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación por Pestañas -->
+    <nav class="tabs-perfil">
+        <button type="button" class="tab-btn tab-btn--activo" data-target="tabResenas">Reseñas</button>
+        <button type="button" class="tab-btn" data-target="tabSeguidores">Seguidores</button>
+        <button type="button" class="tab-btn" data-target="tabSeguidos">Seguidos</button>
+    </nav>
+
+    <hr class="separador-tabs">
+
+    <!-- Pestaña 1: Reseñas -->
+    <section id="tabResenas" class="tab-contenido tab-contenido--activo">
+        <p id="avisoResena" class="aviso-resena aviso-resena--exito" hidden></p>
+        <p id="errorResena" class="aviso-resena aviso-resena--error" hidden></p>
+
+        <!-- perfil.js pinta aquí las reseñas de GET /api/resenas?autor={usuario}. -->
+        <div id="listaResenas"></div>
+
+        <p id="resenasVacio" class="resenas-vacio" hidden>Todavía no has compartido reseñas.</p>
+    </section>
+
+    <!-- Pestaña 2: Seguidores -->
+    <section id="tabSeguidores" class="tab-contenido">
+        <div class="tarjeta-lista-usuarios">
+            <h3 class="lista-usuarios-titulo">Seguidores</h3>
+
+            <ul class="lista-usuarios">
+                <li class="usuario-item">
+                    <div class="usuario-info-box">
+                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                        </svg>
+                        <div>
+                            <strong class="usuario-nombre">Mariana</strong>
+                            <span class="usuario-handle">@mariiana1</span>
+                        </div>
+                    </div>
+                    <a href="perfil-publico.html?u=mariiana1" class="btn-usuario-accion btn-ver-perfil">Ver perfil</a>
+                </li>
+
+                <li class="usuario-item">
+                    <div class="usuario-info-box">
+                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                        </svg>
+                        <div>
+                            <strong class="usuario-nombre">Ramses</strong>
+                            <span class="usuario-handle">@rams3s</span>
+                        </div>
+                    </div>
+                    <a href="perfil-publico.html?u=rams3s" class="btn-usuario-accion btn-ver-perfil">Ver perfil</a>
+                </li>
+
+                <li class="usuario-item">
+                    <div class="usuario-info-box">
+                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                        </svg>
+                        <div>
+                            <strong class="usuario-nombre">Jesús</strong>
+                            <span class="usuario-handle">@jesus101</span>
+                        </div>
+                    </div>
+                    <a href="perfil-publico.html?u=jesus101" class="btn-usuario-accion btn-ver-perfil">Ver perfil</a>
+                </li>
+            </ul>
+
+            <div class="lista-paginacion">
+                <button type="button" class="pag-btn">&lt;</button>
+                <button type="button" class="pag-btn">&gt;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pestaña 3: Seguidos -->
+    <section id="tabSeguidos" class="tab-contenido">
+        <div class="tarjeta-lista-usuarios">
+            <h3 class="lista-usuarios-titulo">Seguidos</h3>
+
+            <ul class="lista-usuarios">
+                <li class="usuario-item">
+                    <div class="usuario-info-box">
+                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                        </svg>
+                        <div>
+                            <strong class="usuario-nombre">Mariana</strong>
+                            <span class="usuario-handle">@mariiana1</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-usuario-accion btn-dejar-seguir" data-handle="@mariiana1">Dejar de seguir</button>
+                </li>
+
+                <li class="usuario-item">
+                    <div class="usuario-info-box">
+                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                        </svg>
+                        <div>
+                            <strong class="usuario-nombre">Ramses</strong>
+                            <span class="usuario-handle">@rams3s</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-usuario-accion btn-dejar-seguir" data-handle="@rams3s">Dejar de seguir</button>
+                </li>
+
+                <li class="usuario-item">
+                    <div class="usuario-info-box">
+                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                        </svg>
+                        <div>
+                            <strong class="usuario-nombre">Jesús</strong>
+                            <span class="usuario-handle">@jesus101</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-usuario-accion btn-dejar-seguir" data-handle="@jesus101">Dejar de seguir</button>
+                </li>
+            </ul>
+
+            <div class="lista-paginacion">
+                <button type="button" class="pag-btn">&lt;</button>
+                <button type="button" class="pag-btn">&gt;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal: Editar Reseña (mismo diseño que Compartir reseña) -->
+    <div class="modal-overlay" id="modalEditarResena">
+        <div class="modal-card">
+            <header class="modal-card__header">
+                <div class="modal-card__titulos">
+                    <h2 class="modal-card__titulo">EDITAR RESEÑA</h2>
+                    <p class="modal-card__subtitulo">Cambia tu calificación o tu comentario.</p>
+                </div>
+                <button type="button" class="modal-card__btn-cerrar" id="btnCerrarEditar" aria-label="Cerrar">&times;</button>
+            </header>
+
+            <!-- perfil.js manda PATCH /api/resenas/{id} con fetch. -->
+            <form class="modal-card__form" id="formEditarResena" novalidate>
+                <p id="errorEditar" class="texto-error" role="alert" hidden></p>
+
+                <!-- El lugar no se cambia al editar; solo se muestra. -->
+                <div class="grupo-form">
+                    <label class="etiqueta-modal" for="editarLugar">Lugar</label>
+                    <input type="text" id="editarLugar" class="campo campo--borde campo-lugar-fijo" readonly>
+                </div>
+
+                <div class="seccion-estrellas-modal">
+                    <h3 class="estrellas-pregunta">¿Cómo fue tu experiencia?</h3>
+                    <div class="estrellas-selector" id="estrellasEditar">
+                        <span class="estrella-interactiva" data-val="1">☆</span>
+                        <span class="estrella-interactiva" data-val="2">☆</span>
+                        <span class="estrella-interactiva" data-val="3">☆</span>
+                        <span class="estrella-interactiva" data-val="4">☆</span>
+                        <span class="estrella-interactiva" data-val="5">☆</span>
+                    </div>
+                    <input type="hidden" name="calificacion" id="editarCalificacion">
+                </div>
+
+                <div class="grupo-form">
+                    <label class="etiqueta-modal" for="editarTexto">Comentario / Reseña</label>
+                    <textarea name="texto" id="editarTexto" class="campo campo--borde textarea-modal"
+                              maxlength="1000" placeholder="Cuenta tu experiencia en este lugar..." required></textarea>
+                </div>
+
+                <footer class="modal-card__acciones modal-card__acciones--editar">
+                    <button type="button" class="btn-modal-eliminar" id="btnAbrirEliminar">Eliminar</button>
+                    <div class="modal-card__acciones-derecha">
+                        <button type="button" class="btn-modal-cancelar" id="btnCancelarEditar">Cancelar</button>
+                        <button type="submit" class="btn btn--primario btn-modal-publicar">Guardar</button>
+                    </div>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Confirmar Eliminar Reseña -->
+    <div class="modal-overlay" id="modalEliminarResena">
+        <div class="modal-confirmacion">
+            <span class="modal-confirmacion__icono" aria-hidden="true">!</span>
+            <h2 class="modal-confirmacion__titulo">¿Eliminar esta reseña?</h2>
+            <p class="modal-confirmacion__texto">Esta acción es permanente y no se podrá deshacer.</p>
+
+            <!-- perfil.js manda DELETE /api/resenas/{id} con fetch. -->
+            <div class="modal-confirmacion__acciones">
+                <button type="button" class="btn-confirmacion btn-confirmacion--cancelar" id="btnCancelarEliminar">Cancelar</button>
+                <button type="button" class="btn-confirmacion btn-confirmacion--peligro" id="btnConfirmarEliminar">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Confirmar Dejar de Seguir -->
+    <div class="modal-unfollow-overlay" id="modalDejarSeguir">
+        <div class="modal-unfollow-card">
+            <button type="button" class="btn-volver-unfollow" id="btnCerrarUnfollow">←</button>
+
+            <div class="unfollow-avatar-wrapper">
+                <svg class="avatar avatar--unfollow" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.2">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                </svg>
+            </div>
+
+            <h2 class="unfollow-pregunta">¿Deseas dejar de seguir a <span id="unfollowTargetHandle">@mariiana1</span>?</h2>
+            <p class="unfollow-subtexto">Sus posts ya no apareceran en tu feed</p>
+
+            <button type="button" class="btn-confirmar-unfollow" id="btnConfirmarUnfollow">Dejar de seguir</button>
+        </div>
+    </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/perfil.js"></script>
+</body>
+</html>

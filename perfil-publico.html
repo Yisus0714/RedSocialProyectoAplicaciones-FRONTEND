@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Spot - Perfil</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/feed.css">
+    <link rel="stylesheet" href="css/catalogo.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/configuracion.css">
+    <link rel="stylesheet" href="css/modal-usuario.css">
+</head>
+<body>
+
+<!-- Header Superior Reutilizable -->
+<header class="header-feed header-catalogo header-perfil header-configuracion">
+    <div class="header-feed__contenido header-catalogo__contenido header-perfil__contenido header-configuracion__contenido">
+        <a href="index.html" class="header-feed__logo">
+            <img src="img/logo.png" alt="TheSpot" class="header-feed__logo-img">
+        </a>
+
+        <!-- Navegacion Escritorio / Tableta -->
+        <nav class="header-feed__nav header-catalogo__nav header-perfil__nav header-configuracion__nav">
+            <a href="index.html" class="header-feed__link">Inicio</a>
+            <a href="catalogo.html" class="header-feed__link">Catálogo</a>
+            <a href="perfil.html" class="header-feed__link header-feed__link--activo">Mi Perfil</a>
+            <a href="login.html" class="header-feed__link" data-cerrar-sesion>Cerrar sesión</a>
+
+            <a href="perfil.html" class="header-feed__avatar-btn">
+                <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                </svg>
+            </a>
+        </nav>
+
+        <!-- Boton Hamburguesa Movil -->
+        <button type="button" class="btn-menu-movil" id="btnMenuMovilGlobal" aria-label="Abrir menú">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#000000" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Menu Desplegable Borgoña Movil -->
+    <nav class="menu-movil-desplegable" id="menuMovilDesplegableGlobal">
+        <a href="index.html" class="menu-movil__link">Inicio</a>
+        <a href="catalogo.html" class="menu-movil__link">Catálogo</a>
+        <a href="perfil.html" class="menu-movil__link menu-movil__link--activo">Mi Perfil</a>
+        <a href="login.html" class="menu-movil__link" data-cerrar-sesion>Cerrar sesión</a>
+    </nav>
+</header>
+
+<!-- Contenido del Perfil Público -->
+<main class="contenedor-perfil">
+
+    <!-- Header Tarjeta de Usuario Externo -->
+    <section class="tarjeta-perfil-header">
+        <div class="perfil-avatar-wrapper">
+            <svg class="avatar avatar--profile" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+            </svg>
+        </div>
+
+        <div class="perfil-datos">
+            <div class="perfil-nombre-row">
+                <h1 class="perfil-nombre-completo" id="perfilNombre"></h1>
+
+                <!-- Botón de Acción Estado de Seguimiento -->
+                <button type="button" class="btn-accion-seguimiento btn-dejar-seguir" id="btnSeguimientoEstado" data-estado="siguiendo" data-handle="@mariiana1">
+                    Dejar de seguir
+                </button>
+            </div>
+            <span class="perfil-username" id="perfilUsername"></span>
+
+            <div class="perfil-estadisticas">
+                <div class="stat-box">
+                    <strong>13</strong>
+                    <span>Reseñas</span>
+                </div>
+                <div class="stat-box">
+                    <strong id="statSeguidores">38</strong>
+                    <span>Seguidores</span>
+                </div>
+                <div class="stat-box">
+                    <strong>19</strong>
+                    <span>Seguidos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación por Pestañas -->
+    <nav class="tabs-perfil">
+        <button type="button" class="tab-btn tab-btn--activo" data-target="tabResenasPublicas">Reseñas</button>
+        <button type="button" class="tab-btn" data-target="tabSeguidoresPublicos">Seguidores</button>
+        <button type="button" class="tab-btn" data-target="tabSeguidosPublicos">Seguidos</button>
+    </nav>
+
+    <hr class="separador-tabs">
+
+    <!-- Pestaña 1: Reseñas Públicas -->
+    <section id="tabResenasPublicas" class="tab-contenido tab-contenido--activo">
+        <article class="tarjeta-resena-perfil">
+            <header class="tarjeta-resena-perfil__autor">
+                <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                </svg>
+                <strong>Mariana</strong>
+            </header>
+
+            <div class="tarjeta-resena-perfil__grid">
+                <div class="resena-info-superior">
+                    <h2 class="lugar-titulo"><a href="#">Parque Nacional de Grand Teton</a></h2>
+                    <div class="lugar-meta">
+                        <span>Categoría: <strong>Parque</strong></span>
+                        <span class="lugar-meta__ubicacion">📍 <strong>Wyoming, EU</strong></span>
+                    </div>
+                    <p class="resena-texto">
+                        “Grand Teton es uno de esos lugares que te recuerda lo increíble que puede ser la naturaleza cuando se mantiene intacta.”
+                    </p>
+                </div>
+
+                <div class="tarjeta-resena-perfil__media">
+                    <img src="img/grand-teton.jpg" alt="Grand Teton" class="tarjeta-resena-perfil__img">
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Pestañas secundarias MOCK -->
+    <section id="tabSeguidoresPublicos" class="tab-contenido">
+        <div class="tarjeta-lista-usuarios">
+            <h3 class="lista-usuarios-titulo">Seguidores de Mariana</h3>
+            <ul class="lista-usuarios">
+                <li class="usuario-item">
+                    <div class="usuario-info-box">
+                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                        </svg>
+                        <div>
+                            <strong class="usuario-nombre">Ramses</strong>
+                            <span class="usuario-handle">@rams3s</span>
+                        </div>
+                    </div>
+                    <a href="perfil-publico.html?u=rams3s" class="btn-usuario-accion btn-ver-perfil">Ver perfil</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="tabSeguidosPublicos" class="tab-contenido">
+        <div class="tarjeta-lista-usuarios">
+            <h3 class="lista-usuarios-titulo">Seguidos por Mariana</h3>
+            <ul class="lista-usuarios">
+                <li class="usuario-item">
+                    <div class="usuario-info-box">
+                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                        </svg>
+                        <div>
+                            <strong class="usuario-nombre">Jesús</strong>
+                            <span class="usuario-handle">@jesus101</span>
+                        </div>
+                    </div>
+                    <a href="perfil-publico.html?u=jesus101" class="btn-usuario-accion btn-ver-perfil">Ver perfil</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Modal: Confirmar Dejar de Seguir -->
+    <div class="modal-unfollow-overlay" id="modalDejarSeguirPublico">
+        <div class="modal-unfollow-card">
+            <button type="button" class="btn-volver-unfollow" id="btnCerrarUnfollowPublico">←</button>
+
+            <div class="unfollow-avatar-wrapper">
+                <svg class="avatar avatar--unfollow" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.2">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                </svg>
+            </div>
+
+            <h2 class="unfollow-pregunta">¿Deseas dejar de seguir a <span id="unfollowTargetHandlePublico">@mariiana1</span>?</h2>
+            <p class="unfollow-subtexto">Sus posts ya no apareceran en tu feed</p>
+
+            <button type="button" class="btn-confirmar-unfollow" id="btnConfirmarUnfollowPublico">Dejar de seguir</button>
+        </div>
+    </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/perfil-publico.js"></script>
+</body>
+</html>
