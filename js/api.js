@@ -1,7 +1,4 @@
-/**
- * Funciones comunes: llamadas a la API con fetch, manejo del token JWT y utilidades de pintado.
- * Requiere que config.js se cargue antes.
- */
+
 
 const CLAVE_TOKEN = "thespot_token";
 
@@ -19,7 +16,6 @@ function cerrarSesion() {
     location.href = "login.html";
 }
 
-/** Lee el username (claim "sub") del JWT sin validarlo; la validación real la hace el backend. */
 function usuarioActual() {
     const token = obtenerToken();
     if (!token) return null;
@@ -52,7 +48,7 @@ class ErrorApi extends Error {
         this.campos = (cuerpo && cuerpo.campos) || null;
     }
 
-    /** Primer mensaje de campo si existe; si no, el mensaje general. */
+    /** Primer mensaje de campo si existesi no, el mensaje general. */
     get detalle() {
         if (this.campos) {
             const primero = Object.values(this.campos)[0];
@@ -64,9 +60,6 @@ class ErrorApi extends Error {
 
 /**
  * Hace una petición a la API.
- * @param {string} ruta ruta que empieza con /api
- * @param {object} opciones { method, body (objeto, se manda como JSON), redirigirSi401 (default true) }
- * @returns {Promise<any>} el JSON de la respuesta, o null si es 204
  */
 async function api(ruta, opciones = {}) {
     const { method = "GET", body, redirigirSi401 = true } = opciones;
@@ -102,7 +95,7 @@ async function api(ruta, opciones = {}) {
     return cuerpo;
 }
 
-/** Convierte la ruta de imagen que guarda el backend (/uploads/...) en URL completa. */
+/** Convierte la ruta de imagen que guarda el backend. */
 function urlImagen(ruta) {
     if (!ruta) return null;
     if (/^https?:\/\//i.test(ruta)) return ruta;

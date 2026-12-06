@@ -1,10 +1,4 @@
-/**
- * Catálogo:
- *  - GET /api/categorias                              -> opciones del filtro
- *  - GET /api/lugares?query=&categoria=&orden=        -> tarjetas
- * Los filtros se guardan en la URL para poder recargar o compartir la búsqueda.
- * Es pública (no pide sesión), igual que antes.
- */
+
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("formCatalogo");
     const grid = document.getElementById("gridCatalogo");

@@ -1,10 +1,6 @@
-/**
- * Piezas compartidas por Mi Perfil y Perfil público:
- * pestañas, encabezado con estadísticas, tarjeta de reseña y listas de seguidores/seguidos.
- * Requiere api.js.
- */
 
-/** Activa el cambio de pestañas (Reseñas / Seguidores / Seguidos). */
+
+/**  cambio de pestañas (Reseñas / Seguidores / Seguidos). */
 function iniciarPestanas() {
     const tabBtns = document.querySelectorAll(".tab-btn");
     const tabContenidos = document.querySelectorAll(".tab-contenido");
@@ -18,7 +14,6 @@ function iniciarPestanas() {
     });
 }
 
-/** Encabezado: nombre completo, @usuario y las tres estadísticas reales. */
 function pintarEncabezadoPerfil(perfil) {
     document.getElementById("perfilNombre").textContent =
         `${perfil.nombres || ""} ${perfil.apellidos || ""}`.trim() || perfil.username;
@@ -30,8 +25,6 @@ function pintarEncabezadoPerfil(perfil) {
 
 /**
  * Tarjeta de reseña con el diseño de perfil.
- * @param {object} r reseña que regresa GET /api/resenas
- * @param {boolean} editable true en Mi Perfil para mostrar el botón de editar
  */
 function tarjetaResenaPerfil(r, editable) {
     const imagen = urlImagen(r.imagen || r.lugar.imagen);
@@ -71,9 +64,6 @@ function tarjetaResenaPerfil(r, editable) {
 
 /**
  * Un renglón de la lista de seguidores/seguidos.
- * @param {object} u usuario { username, nombre }
- * @param {string|null} usernameActual quien tiene la sesión (si es él mismo, el enlace va a Mi Perfil)
- * @param {boolean} conDejarDeSeguir muestra "Dejar de seguir" en lugar de "Ver perfil"
  */
 function itemUsuario(u, usernameActual, conDejarDeSeguir) {
     const esYo = usernameActual && u.username.toLowerCase() === usernameActual.toLowerCase();

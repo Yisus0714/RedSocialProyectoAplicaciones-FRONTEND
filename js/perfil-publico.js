@@ -1,14 +1,4 @@
-/**
- * Perfil público: perfil-publico.html?u={username}
- *  - GET /api/usuarios/{username}                -> encabezado y estadísticas
- *  - GET /api/resenas?autor={username}           -> pestaña Reseñas
- *  - GET /api/usuarios/{username}/seguidores     -> pestaña Seguidores (y saber si ya lo sigues)
- *  - GET /api/usuarios/{username}/seguidos       -> pestaña Seguidos
- *  - PUT /api/usuarios/me/seguidos/{username}    -> seguir
- *  - DELETE /api/usuarios/me/seguidos/{username} -> dejar de seguir
- * Se puede ver sin sesión; para seguir hay que iniciar sesión.
- * Requiere api.js y perfil-comun.js.
- */
+
 document.addEventListener("DOMContentLoaded", function () {
     const username = parametroUrl("u");
     const actual = usuarioActual();
@@ -70,7 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
             await cargarEncabezado();
             await Promise.all([cargarResenas(), cargarSeguimiento()]);
         } catch (ex) {
-            // El usuario no existe o está inactivo: igual que antes, se regresa a Inicio.
+            // El usuario no existe o está inactivo
             if (ex.status === 404) location.href = "index.html";
             else console.error(ex);
         }
@@ -112,7 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    /** Muestra el error debajo del botón (sin usar alert). */
+    /** Muestra el error debajo del botón */
     function alertaSuave(texto) {
         let p = document.getElementById("errorSeguimiento");
         if (!p) {

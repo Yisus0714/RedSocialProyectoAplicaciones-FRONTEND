@@ -11,19 +11,15 @@
 </head>
 <body class="auth-page">
 
-<!-- Logo Superior Izquierdo -->
 <a href="login.html" class="auth-logo">
     <img src="img/logo.png" alt="TheSpot" class="auth-logo__img">
 </a>
 
-<!-- Contenedor Principal Split Screen -->
 <main class="auth-container">
 
-    <!-- Formulario Izquierdo: Iniciar Sesión -->
     <section class="auth-card auth-card--login">
         <h1 class="auth-title">Iniciar Sesión</h1>
 
-        <!-- login.js manda POST /api/sesiones con fetch y guarda el token. -->
         <form id="formLogin" class="auth-form" novalidate>
             <p id="errorLogin" class="texto-error" role="alert" hidden></p>
             <p id="avisoLogin" role="status" hidden></p>
@@ -40,7 +36,6 @@
                 Iniciar Sesión
             </button>
 
-            <!-- Enlace alternativo para versión móvil -->
             <div class="auth-mobile-switch">
                 <span>¿No cuentas con una cuenta aún?</span>
                 <a href="registro.html" class="auth-mobile-link">Regístrate aquí</a>
@@ -48,7 +43,6 @@
         </form>
     </section>
 
-    <!-- Panel Derecho Curvo: Registro (Escritorio) -->
     <section class="auth-card auth-card--welcome">
         <div class="welcome-content">
             <h2 class="welcome-title">¡Bienvenidos!</h2>

@@ -1,7 +1,4 @@
-/**
- * Iniciar sesión: POST /api/sesiones -> { token }. El token se guarda en localStorage
- * y se manda como "Authorization: Bearer ..." en las peticiones protegidas.
- */
+
 document.addEventListener("DOMContentLoaded", function () {
     // Si ya hay sesión, no tiene caso mostrar el login.
     if (usuarioActual()) {

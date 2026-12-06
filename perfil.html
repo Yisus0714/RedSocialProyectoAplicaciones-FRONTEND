@@ -93,7 +93,6 @@
         </div>
     </section>
 
-    <!-- Navegación por Pestañas -->
     <nav class="tabs-perfil">
         <button type="button" class="tab-btn tab-btn--activo" data-target="tabResenas">Reseñas</button>
         <button type="button" class="tab-btn" data-target="tabSeguidores">Seguidores</button>
@@ -107,7 +106,6 @@
         <p id="avisoResena" class="aviso-resena aviso-resena--exito" hidden></p>
         <p id="errorResena" class="aviso-resena aviso-resena--error" hidden></p>
 
-        <!-- perfil.js pinta aquí las reseñas de GET /api/resenas?autor={usuario}. -->
         <div id="listaResenas"></div>
 
         <p id="resenasVacio" class="resenas-vacio" hidden>Todavía no has compartido reseñas.</p>
@@ -118,7 +116,6 @@
         <div class="tarjeta-lista-usuarios">
             <h3 class="lista-usuarios-titulo">Seguidores</h3>
 
-            <!-- perfil.js pinta aquí la lista con fetch. -->
             <ul class="lista-usuarios" id="listaSeguidores"></ul>
         </div>
     </section>
@@ -128,12 +125,10 @@
         <div class="tarjeta-lista-usuarios">
             <h3 class="lista-usuarios-titulo">Seguidos</h3>
 
-            <!-- perfil.js pinta aquí la lista con fetch. -->
             <ul class="lista-usuarios" id="listaSeguidos"></ul>
         </div>
     </section>
 
-    <!-- Modal: Editar Reseña (mismo diseño que Compartir reseña) -->
     <div class="modal-overlay" id="modalEditarResena">
         <div class="modal-card">
             <header class="modal-card__header">
@@ -144,11 +139,9 @@
                 <button type="button" class="modal-card__btn-cerrar" id="btnCerrarEditar" aria-label="Cerrar">&times;</button>
             </header>
 
-            <!-- perfil.js manda PATCH /api/resenas/{id} con fetch. -->
             <form class="modal-card__form" id="formEditarResena" novalidate>
                 <p id="errorEditar" class="texto-error" role="alert" hidden></p>
 
-                <!-- El lugar no se cambia al editar; solo se muestra. -->
                 <div class="grupo-form">
                     <label class="etiqueta-modal" for="editarLugar">Lugar</label>
                     <input type="text" id="editarLugar" class="campo campo--borde campo-lugar-fijo" readonly>
@@ -183,14 +176,12 @@
         </div>
     </div>
 
-    <!-- Modal: Confirmar Eliminar Reseña -->
     <div class="modal-overlay" id="modalEliminarResena">
         <div class="modal-confirmacion">
             <span class="modal-confirmacion__icono" aria-hidden="true">!</span>
             <h2 class="modal-confirmacion__titulo">¿Eliminar esta reseña?</h2>
             <p class="modal-confirmacion__texto">Esta acción es permanente y no se podrá deshacer.</p>
 
-            <!-- perfil.js manda DELETE /api/resenas/{id} con fetch. -->
             <div class="modal-confirmacion__acciones">
                 <button type="button" class="btn-confirmacion btn-confirmacion--cancelar" id="btnCancelarEliminar">Cancelar</button>
                 <button type="button" class="btn-confirmacion btn-confirmacion--peligro" id="btnConfirmarEliminar">Eliminar</button>
@@ -198,7 +189,6 @@
         </div>
     </div>
 
-    <!-- Modal: Confirmar Dejar de Seguir -->
     <div class="modal-unfollow-overlay" id="modalDejarSeguir">
         <div class="modal-unfollow-card">
             <button type="button" class="btn-volver-unfollow" id="btnCerrarUnfollow">←</button>

@@ -15,14 +15,12 @@
 </head>
 <body>
 
-<!-- Header Superior Reutilizable -->
 <header class="header-feed header-catalogo header-perfil header-configuracion">
     <div class="header-feed__contenido header-catalogo__contenido header-perfil__contenido header-configuracion__contenido">
         <a href="index.html" class="header-feed__logo">
             <img src="img/logo.png" alt="TheSpot" class="header-feed__logo-img">
         </a>
 
-        <!-- Navegacion Escritorio / Tableta -->
         <nav class="header-feed__nav header-catalogo__nav header-perfil__nav header-configuracion__nav">
             <a href="index.html" class="header-feed__link header-feed__link--activo">Inicio</a>
             <a href="catalogo.html" class="header-feed__link">Catálogo</a>
@@ -37,7 +35,6 @@
             </a>
         </nav>
 
-        <!-- Boton Hamburguesa Movil -->
         <button type="button" class="btn-menu-movil" id="btnMenuMovilGlobal" aria-label="Abrir menú">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#000000" stroke-width="2">
                 <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -47,7 +44,6 @@
         </button>
     </div>
 
-    <!-- Menu Desplegable Borgoña Movil -->
     <nav class="menu-movil-desplegable" id="menuMovilDesplegableGlobal">
         <a href="index.html" class="menu-movil__link menu-movil__link--activo">Inicio</a>
         <a href="catalogo.html" class="menu-movil__link">Catálogo</a>
@@ -56,11 +52,9 @@
     </nav>
 </header>
 
-<!-- Contenido Principal -->
 <main>
   <div class="cuerpo-feed">
 
-    <!-- Sidebar Izquierdo -->
     <aside class="sidebar-perfil">
       <div class="tarjeta-perfil-resumen">
         <div class="tarjeta-perfil-resumen__avatar-wrapper">
@@ -91,7 +85,6 @@
       </footer>
     </aside>
 
-    <!-- Feed Principal -->
     <section class="contenido-feed">
       <div class="contenido-feed__header">
         <div class="feed-titulos">
@@ -108,12 +101,10 @@
       <p id="avisoFeed" class="mensaje-exito" role="status" hidden></p>
       <p id="errorFeed" class="texto-error" role="alert" hidden></p>
 
-      <!-- feed.js pinta aquí las reseñas de GET /api/resenas?seguidoPor={usuario} -->
       <section class="lista-resenas-feed" id="listaResenasFeed"></section>
     </section>
   </div>
 
-  <!-- MODAL: COMPARTIR RESEÑA -->
   <div class="modal-overlay" id="modalCrearResena">
     <div class="modal-card">
       <header class="modal-card__header">
@@ -124,11 +115,9 @@
         <button type="button" class="modal-card__btn-cerrar" id="btnCerrarModal" aria-label="Cerrar">&times;</button>
       </header>
 
-      <!-- feed.js manda POST /api/resenas con fetch. -->
       <form class="modal-card__form" id="formCrearResena" novalidate>
         <p id="errorCrearResena" class="texto-error" role="alert" hidden></p>
 
-        <!-- Selección de lugar -->
         <div class="grupo-form">
           <label class="etiqueta-modal" for="inputLugar">Seleccionar lugar</label>
           <div class="campo-busqueda-modal">
@@ -141,7 +130,6 @@
           </div>
         </div>
 
-        <!-- Selección de estrellas -->
         <div class="seccion-estrellas-modal">
           <h3 class="estrellas-pregunta">¿Cómo fue tu experiencia?</h3>
           <div class="estrellas-selector" id="estrellasSelector">
@@ -154,13 +142,11 @@
           <input type="hidden" name="calificacion" id="inputCalificacion" value="0">
         </div>
 
-        <!-- Comentario -->
         <div class="grupo-form">
           <label class="etiqueta-modal" for="inputTexto">Comentario / Reseña</label>
           <textarea id="inputTexto" name="texto" maxlength="1000" class="campo campo--borde textarea-modal" placeholder="Cuenta tu experiencia en este lugar..." required></textarea>
         </div>
 
-        <!-- Acciones -->
         <footer class="modal-card__acciones">
           <button type="button" class="btn-modal-cancelar" id="btnCancelarModal">Cancelar</button>
           <button type="submit" class="btn btn--primario btn-modal-publicar">Publicar</button>

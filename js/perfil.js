@@ -1,14 +1,4 @@
-/**
- * Mi Perfil:
- *  - GET /api/usuarios/me                        -> encabezado y estadísticas
- *  - GET /api/resenas?autor={usuario}            -> pestaña Reseñas
- *  - GET /api/usuarios/{usuario}/seguidores      -> pestaña Seguidores
- *  - GET /api/usuarios/{usuario}/seguidos        -> pestaña Seguidos
- *  - PATCH /api/resenas/{id}                     -> editar reseña
- *  - DELETE /api/resenas/{id}                    -> eliminar reseña
- *  - DELETE /api/usuarios/me/seguidos/{username} -> dejar de seguir
- * Requiere api.js y perfil-comun.js.
- */
+
 document.addEventListener("DOMContentLoaded", function () {
     const username = requerirSesion();
     if (!username) return;
@@ -136,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // ----- Dejar de seguir (pestaña Seguidos) -----
+    // ----- Dejar de seguir  -----
     const modalUnfollow = document.getElementById("modalDejarSeguir");
     function cerrarModalUnfollow() { modalUnfollow.classList.remove("modal-unfollow-overlay--activo"); }
 

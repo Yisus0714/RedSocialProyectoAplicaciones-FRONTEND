@@ -1,10 +1,4 @@
-/**
- * Inicio (feed):
- *  - GET /api/usuarios/me                   -> tarjeta de resumen y saludo
- *  - GET /api/resenas?seguidoPor={usuario}  -> reseñas de las personas que sigues
- *  - GET /api/lugares                       -> sugerencias de lugar en el modal
- *  - POST /api/resenas                      -> publicar reseña { lugarId, calificacion, texto }
- */
+
 document.addEventListener("DOMContentLoaded", function () {
     const username = requerirSesion();
     if (!username) return;

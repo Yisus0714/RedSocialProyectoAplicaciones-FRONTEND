@@ -1,8 +1,4 @@
-/**
- * Configura tu cuenta:
- *  - GET /api/usuarios/me    -> llena el formulario
- *  - PATCH /api/usuarios/me  -> guarda nombres, apellidos, fechaNacimiento y genero
- */
+
 document.addEventListener("DOMContentLoaded", function () {
     if (!requerirSesion()) return;
 
