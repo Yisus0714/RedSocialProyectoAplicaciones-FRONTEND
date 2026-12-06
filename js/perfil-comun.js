@@ -27,7 +27,7 @@ function pintarEncabezadoPerfil(perfil) {
  * Tarjeta de reseña con el diseño de perfil.
  */
 function tarjetaResenaPerfil(r, editable) {
-    const imagen = urlImagen(r.imagen || r.lugar.imagen);
+    const imagen = urlImagen(r.imagen || r.lugar.imagen, 700);
     const botonEditar = editable ? `
                 <button type="button" class="btn-editar-resena" title="Editar reseña" aria-label="Editar reseña" data-id="${r.id}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -45,7 +45,7 @@ function tarjetaResenaPerfil(r, editable) {
 
             <div class="tarjeta-resena-perfil__grid${imagen ? "" : " tarjeta-resena-perfil__grid--sin-imagen"}">
                 <div class="resena-info-superior">
-                    <h2 class="lugar-titulo"><a href="#">${escapar(r.lugar.nombre)}</a></h2>
+                    <h2 class="lugar-titulo"><a href="lugar.html?id=${encodeURIComponent(r.lugar.id)}">${escapar(r.lugar.nombre)}</a></h2>
                     <div class="lugar-meta">
                         <span>Categoría: <strong>${escapar(r.lugar.categoria)}</strong></span>
                         <span class="lugar-meta__ubicacion">📍 <strong>${escapar(r.lugar.direccion)}</strong></span>

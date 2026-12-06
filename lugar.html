@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Spot - Detalle del lugar</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/feed.css">
+    <link rel="stylesheet" href="css/catalogo.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/configuracion.css">
+    <link rel="stylesheet" href="css/modal-usuario.css">
+    <link rel="stylesheet" href="css/lugar.css">
+</head>
+<body>
+
+<header class="header-feed header-catalogo header-perfil header-configuracion">
+    <div class="header-feed__contenido header-catalogo__contenido header-perfil__contenido header-configuracion__contenido">
+        <a href="index.html" class="header-feed__logo">
+            <img src="img/logo.png" alt="TheSpot" class="header-feed__logo-img">
+        </a>
+
+        <nav class="header-feed__nav header-catalogo__nav header-perfil__nav header-configuracion__nav">
+            <a href="index.html" class="header-feed__link">Inicio</a>
+            <a href="catalogo.html" class="header-feed__link header-feed__link--activo">Catálogo</a>
+            <a href="perfil.html" class="header-feed__link">Mi Perfil</a>
+            <a href="login.html" class="header-feed__link" data-cerrar-sesion>Cerrar sesión</a>
+
+            <a href="perfil.html" class="header-feed__avatar-btn">
+                <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                </svg>
+            </a>
+        </nav>
+
+        <button type="button" class="btn-menu-movil" id="btnMenuMovilGlobal" aria-label="Abrir menú">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#000000" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <nav class="menu-movil-desplegable" id="menuMovilDesplegableGlobal">
+        <a href="index.html" class="menu-movil__link">Inicio</a>
+        <a href="catalogo.html" class="menu-movil__link menu-movil__link--activo">Catálogo</a>
+        <a href="perfil.html" class="menu-movil__link">Mi Perfil</a>
+        <a href="login.html" class="menu-movil__link" data-cerrar-sesion>Cerrar sesión</a>
+    </nav>
+</header>
+
+<main class="contenedor-lugar">
+  <a href="catalogo.html" class="lugar-volver">&larr; Volver al catálogo</a>
+
+  <p id="errorLugar" class="texto-error" role="alert" hidden></p>
+  <p id="cargandoLugar" class="lugar-aviso">Cargando lugar...</p>
+
+  <section id="fichaLugar" class="lugar-ficha" hidden></section>
+
+  <section id="seccionResenas" hidden>
+    <h2 class="lugar-resenas-titulo">Reseñas</h2>
+    <div id="listaResenasLugar" class="lugar-resenas"></div>
+  </section>
+
+  <!-- Modal: compartir reseña de ESTE lugar -->
+  <div class="modal-overlay" id="modalResena">
+    <div class="modal-card">
+      <header class="modal-card__header">
+        <div class="modal-card__titulos">
+          <h2 class="modal-card__titulo">COMPARTIR RESEÑA</h2>
+          <p class="modal-card__subtitulo" id="subtituloModalResena">Tu opinión ayuda a otras personas a descubrir grandes lugares.</p>
+        </div>
+        <button type="button" class="modal-card__btn-cerrar" id="btnCerrarResena" aria-label="Cerrar">&times;</button>
+      </header>
+
+      <form class="modal-card__form" id="formResena" novalidate>
+        <p id="errorResena" class="texto-error" role="alert" hidden></p>
+
+        <div class="seccion-estrellas-modal">
+          <h3 class="estrellas-pregunta">¿Cómo fue tu experiencia?</h3>
+          <div class="estrellas-selector" id="estrellasSelector">
+            <span class="estrella-interactiva" data-val="1">☆</span>
+            <span class="estrella-interactiva" data-val="2">☆</span>
+            <span class="estrella-interactiva" data-val="3">☆</span>
+            <span class="estrella-interactiva" data-val="4">☆</span>
+            <span class="estrella-interactiva" data-val="5">☆</span>
+          </div>
+          <input type="hidden" id="inputCalificacion" value="0">
+        </div>
+
+        <div class="grupo-form">
+          <label class="etiqueta-modal" for="inputTexto">Comentario / Reseña</label>
+          <textarea id="inputTexto" maxlength="1000" class="campo campo--borde textarea-modal" placeholder="Cuenta tu experiencia en este lugar..." required></textarea>
+        </div>
+
+        <footer class="modal-card__acciones">
+          <button type="button" class="btn-modal-cancelar" id="btnCancelarResena">Cancelar</button>
+          <button type="submit" class="btn btn--primario btn-modal-publicar">Publicar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: reportar una reseña -->
+  <div class="modal-overlay" id="modalReporte">
+    <div class="modal-card">
+      <header class="modal-card__header">
+        <div class="modal-card__titulos">
+          <h2 class="modal-card__titulo">REPORTAR RESEÑA</h2>
+          <p class="modal-card__subtitulo">Ayúdanos a mantener la comunidad segura. Tu reporte es anónimo</p>
+        </div>
+        <button type="button" class="modal-card__btn-cerrar" id="btnCerrarReporte" aria-label="Cerrar">&times;</button>
+      </header>
+
+      <form class="modal-card__form" id="formReporte" novalidate>
+        <p id="errorReporte" class="texto-error" role="alert" hidden></p>
+
+        <div class="grupo-form">
+          <label class="etiqueta-modal" for="selectMotivo">Motivo del reporte</label>
+          <select id="selectMotivo" class="campo campo--borde">
+            <option>Contenido ofensivo</option>
+            <option>Spam o publicidad</option>
+            <option>Información falsa</option>
+            <option>Acoso o discriminación</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="grupo-form">
+          <label class="etiqueta-modal" for="inputDetalles">Detalles adicionales</label>
+          <textarea id="inputDetalles" maxlength="500" class="campo campo--borde textarea-modal" placeholder="Cuéntanos más sobre el problema..."></textarea>
+        </div>
+
+        <footer class="modal-card__acciones">
+          <button type="button" class="btn-modal-cancelar" id="btnCancelarReporte">Cancelar</button>
+          <button type="submit" class="btn btn--primario btn-modal-publicar">Reportar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Aviso al enviar un reporte -->
+  <aside class="toast-reporte" id="toastReporte" role="status" aria-live="polite" hidden>
+    <span class="toast-reporte__icono" aria-hidden="true">&#128276;</span>
+    <strong>¡Gracias por tu reporte!</strong>
+    <p>Los administradores revisarán esta reseña. Te avisaremos si se toma alguna acción.</p>
+  </aside>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/lugar.js"></script>
+</body>
+</html>

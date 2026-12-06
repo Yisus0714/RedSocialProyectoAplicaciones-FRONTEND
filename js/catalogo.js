@@ -16,9 +16,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function tarjeta(lugar) {
-        const imagen = urlImagen(lugar.imagen);
+        const imagen = urlImagen(lugar.imagen, 600);
         return `
-        <article class="tarjeta-catalogo">
+        <article class="tarjeta-catalogo tarjeta-catalogo--enlace" data-id="${lugar.id}" tabindex="0" role="link"
+         aria-label="Ver detalle de ${escapar(lugar.nombre)}">
           ${imagen ? `<div class="tarjeta-catalogo__media">
             <img src="${escapar(imagen)}" alt="${escapar(lugar.nombre)}" class="tarjeta-catalogo__img">
           </div>` : ""}
@@ -61,6 +62,16 @@ document.addEventListener("DOMContentLoaded", function () {
             mostrarMensaje(error, ex.status === 400 ? "Revisa los filtros del catálogo." : ex.detalle);
         }
     }
+
+    // Abrir el detalle al hacer clic (o Enter) en una tarjeta.
+    function irADetalle(e) {
+        const tarjeta = e.target.closest(".tarjeta-catalogo--enlace");
+        if (!tarjeta) return;
+        if (e.type === "keydown" && e.key !== "Enter") return;
+        location.href = "lugar.html?id=" + encodeURIComponent(tarjeta.dataset.id);
+    }
+    grid.addEventListener("click", irADetalle);
+    grid.addEventListener("keydown", irADetalle);
 
     form.addEventListener("submit", function (e) {
         e.preventDefault();

@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // ----- Feed -----
     function tarjetaResena(r) {
-        const imagen = urlImagen(r.imagen || r.lugar.imagen);
+        const imagen = urlImagen(r.imagen || r.lugar.imagen, 700);
         const enlaceAutor = "perfil-publico.html?u=" + encodeURIComponent(r.autor.username);
         return `
         <article class="tarjeta-resena-feed">
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
           <div class="tarjeta-resena-feed__grid${imagen ? "" : " tarjeta-resena-feed__grid--sin-imagen"}">
             <div class="resena-info-superior">
-              <h2 class="lugar-titulo"><a href="#">${escapar(r.lugar.nombre)}</a></h2>
+              <h2 class="lugar-titulo"><a href="lugar.html?id=${encodeURIComponent(r.lugar.id)}">${escapar(r.lugar.nombre)}</a></h2>
               <div class="lugar-meta">
                 <span>Categoría: <strong>${escapar(r.lugar.categoria)}</strong></span>
                 <span class="lugar-meta__ubicacion">📍 <strong>${escapar(r.lugar.direccion)}</strong></span>

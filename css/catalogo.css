@@ -386,3 +386,16 @@ body.layout-catalogo {
     grid-template-columns: 1fr; /* 1 columna en Teléfono */
   }
 }
+
+/* Tarjeta clicable que lleva al detalle del lugar */
+.tarjeta-catalogo--enlace {
+  cursor: pointer;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta-catalogo--enlace:hover,
+.tarjeta-catalogo--enlace:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-tarjeta);
+  outline: none;
+}

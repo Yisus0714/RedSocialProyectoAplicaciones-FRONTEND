@@ -95,10 +95,20 @@ async function api(ruta, opciones = {}) {
     return cuerpo;
 }
 
-/** Convierte la ruta de imagen que guarda el backend. */
-function urlImagen(ruta) {
+/**
+ * Convierte la ruta de imagen que guarda el backend en una URL lista para <img src>.
+ * - Las imágenes de Cloudinary ya son URLs completas; si se pasa `ancho` se pide una versión
+ *   redimensionada y optimizada (formato y calidad automáticos), que carga mucho más rápido.
+ * - Las rutas locales antiguas (/uploads/...) se resuelven contra el backend.
+ */
+function urlImagen(ruta, ancho) {
     if (!ruta) return null;
-    if (/^https?:\/\//i.test(ruta)) return ruta;
+    if (/^https?:\/\//i.test(ruta)) {
+        if (ancho && ruta.includes("res.cloudinary.com") && ruta.includes("/image/upload/")) {
+            return ruta.replace("/image/upload/", `/image/upload/f_auto,q_auto,w_${ancho}/`);
+        }
+        return ruta;
+    }
     return API_URL + (ruta.startsWith("/") ? "" : "/") + ruta;
 }
 
