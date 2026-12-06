@@ -16,6 +16,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const nombre = perfil.nombres || perfil.username;
             document.getElementById("resumenNombre").textContent = nombre;
             document.getElementById("resumenHandle").textContent = "@" + perfil.username;
+            document.getElementById("resumenAvatar").innerHTML = avatarPerfil(perfil.fotoPerfil, "avatar avatar--lg");
+            mostrarMensaje(document.getElementById("resumenBio"), perfil.biografia);
             document.getElementById("resumenSeguidores").textContent = perfil.totalSeguidores;
             document.getElementById("resumenSeguidos").textContent = perfil.totalSeguidos;
             document.getElementById("saludoMovil").textContent = "Buenos días, " + nombre;
@@ -36,6 +38,8 @@ document.addEventListener("DOMContentLoaded", function () {
               <strong class="autor-info__nombre"><a href="${enlaceAutor}">${escapar(r.autor.nombre || r.autor.username)}</a></strong>
               <span class="autor-info__estado">Seguido</span>
             </div>
+            <button type="button" class="btn-reportar" data-id="${r.id}"
+                aria-label="Reportar reseña" title="Reportar reseña">!</button>
           </header>
 
           <div class="tarjeta-resena-feed__grid${imagen ? "" : " tarjeta-resena-feed__grid--sin-imagen"}">

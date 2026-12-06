@@ -299,3 +299,11 @@ body.layout-configuracion {
     gap: var(--espacio-2);
   }
 }
+
+/* ----- Foto y biografía ----- */
+.config-foto { display: flex; align-items: center; gap: var(--espacio-4); margin-bottom: var(--espacio-4); }
+.config-foto__acciones { display: flex; flex-direction: column; gap: var(--espacio-2); }
+.btn-foto { padding: var(--espacio-2) var(--espacio-4); border: 1px solid var(--color-primario); border-radius: var(--radio-pill); background: var(--color-blanco); color: var(--color-primario); cursor: pointer; }
+.btn-foto--quitar { border-color: #B3261E; color: #B3261E; }
+.campo-config--area { border-radius: var(--radio-lg); resize: vertical; font-family: inherit; }
+.contador-bio { display: block; text-align: right; color: #666; }

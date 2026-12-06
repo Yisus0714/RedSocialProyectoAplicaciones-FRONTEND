@@ -54,106 +54,62 @@
 </header>
 
 <main class="contenedor-lugar">
-  <a href="catalogo.html" class="lugar-volver">&larr; Volver al catálogo</a>
+    <a href="catalogo.html" class="lugar-volver">&larr; Volver al catálogo</a>
 
-  <p id="errorLugar" class="texto-error" role="alert" hidden></p>
-  <p id="cargandoLugar" class="lugar-aviso">Cargando lugar...</p>
+    <p id="errorLugar" class="texto-error" role="alert" hidden></p>
+    <p id="cargandoLugar" class="lugar-aviso">Cargando lugar...</p>
 
-  <section id="fichaLugar" class="lugar-ficha" hidden></section>
+    <section id="fichaLugar" class="lugar-ficha" hidden></section>
 
-  <section id="seccionResenas" hidden>
-    <h2 class="lugar-resenas-titulo">Reseñas</h2>
-    <div id="listaResenasLugar" class="lugar-resenas"></div>
-  </section>
+    <section id="seccionResenas" hidden>
+        <h2 class="lugar-resenas-titulo">Reseñas</h2>
+        <div id="listaResenasLugar" class="lugar-resenas"></div>
+    </section>
 
-  <!-- Modal: compartir reseña de ESTE lugar -->
-  <div class="modal-overlay" id="modalResena">
-    <div class="modal-card">
-      <header class="modal-card__header">
-        <div class="modal-card__titulos">
-          <h2 class="modal-card__titulo">COMPARTIR RESEÑA</h2>
-          <p class="modal-card__subtitulo" id="subtituloModalResena">Tu opinión ayuda a otras personas a descubrir grandes lugares.</p>
+    <!-- Modal: compartir reseña de ESTE lugar -->
+    <div class="modal-overlay" id="modalResena">
+        <div class="modal-card">
+            <header class="modal-card__header">
+                <div class="modal-card__titulos">
+                    <h2 class="modal-card__titulo">COMPARTIR RESEÑA</h2>
+                    <p class="modal-card__subtitulo" id="subtituloModalResena">Tu opinión ayuda a otras personas a descubrir grandes lugares.</p>
+                </div>
+                <button type="button" class="modal-card__btn-cerrar" id="btnCerrarResena" aria-label="Cerrar">&times;</button>
+            </header>
+
+            <form class="modal-card__form" id="formResena" novalidate>
+                <p id="errorResena" class="texto-error" role="alert" hidden></p>
+
+                <div class="seccion-estrellas-modal">
+                    <h3 class="estrellas-pregunta">¿Cómo fue tu experiencia?</h3>
+                    <div class="estrellas-selector" id="estrellasSelector">
+                        <span class="estrella-interactiva" data-val="1">☆</span>
+                        <span class="estrella-interactiva" data-val="2">☆</span>
+                        <span class="estrella-interactiva" data-val="3">☆</span>
+                        <span class="estrella-interactiva" data-val="4">☆</span>
+                        <span class="estrella-interactiva" data-val="5">☆</span>
+                    </div>
+                    <input type="hidden" id="inputCalificacion" value="0">
+                </div>
+
+                <div class="grupo-form">
+                    <label class="etiqueta-modal" for="inputTexto">Comentario / Reseña</label>
+                    <textarea id="inputTexto" maxlength="1000" class="campo campo--borde textarea-modal" placeholder="Cuenta tu experiencia en este lugar..." required></textarea>
+                </div>
+
+                <footer class="modal-card__acciones">
+                    <button type="button" class="btn-modal-cancelar" id="btnCancelarResena">Cancelar</button>
+                    <button type="submit" class="btn btn--primario btn-modal-publicar">Publicar</button>
+                </footer>
+            </form>
         </div>
-        <button type="button" class="modal-card__btn-cerrar" id="btnCerrarResena" aria-label="Cerrar">&times;</button>
-      </header>
-
-      <form class="modal-card__form" id="formResena" novalidate>
-        <p id="errorResena" class="texto-error" role="alert" hidden></p>
-
-        <div class="seccion-estrellas-modal">
-          <h3 class="estrellas-pregunta">¿Cómo fue tu experiencia?</h3>
-          <div class="estrellas-selector" id="estrellasSelector">
-            <span class="estrella-interactiva" data-val="1">☆</span>
-            <span class="estrella-interactiva" data-val="2">☆</span>
-            <span class="estrella-interactiva" data-val="3">☆</span>
-            <span class="estrella-interactiva" data-val="4">☆</span>
-            <span class="estrella-interactiva" data-val="5">☆</span>
-          </div>
-          <input type="hidden" id="inputCalificacion" value="0">
-        </div>
-
-        <div class="grupo-form">
-          <label class="etiqueta-modal" for="inputTexto">Comentario / Reseña</label>
-          <textarea id="inputTexto" maxlength="1000" class="campo campo--borde textarea-modal" placeholder="Cuenta tu experiencia en este lugar..." required></textarea>
-        </div>
-
-        <footer class="modal-card__acciones">
-          <button type="button" class="btn-modal-cancelar" id="btnCancelarResena">Cancelar</button>
-          <button type="submit" class="btn btn--primario btn-modal-publicar">Publicar</button>
-        </footer>
-      </form>
     </div>
-  </div>
-
-  <!-- Modal: reportar una reseña -->
-  <div class="modal-overlay" id="modalReporte">
-    <div class="modal-card">
-      <header class="modal-card__header">
-        <div class="modal-card__titulos">
-          <h2 class="modal-card__titulo">REPORTAR RESEÑA</h2>
-          <p class="modal-card__subtitulo">Ayúdanos a mantener la comunidad segura. Tu reporte es anónimo</p>
-        </div>
-        <button type="button" class="modal-card__btn-cerrar" id="btnCerrarReporte" aria-label="Cerrar">&times;</button>
-      </header>
-
-      <form class="modal-card__form" id="formReporte" novalidate>
-        <p id="errorReporte" class="texto-error" role="alert" hidden></p>
-
-        <div class="grupo-form">
-          <label class="etiqueta-modal" for="selectMotivo">Motivo del reporte</label>
-          <select id="selectMotivo" class="campo campo--borde">
-            <option>Contenido ofensivo</option>
-            <option>Spam o publicidad</option>
-            <option>Información falsa</option>
-            <option>Acoso o discriminación</option>
-            <option>Otro</option>
-          </select>
-        </div>
-
-        <div class="grupo-form">
-          <label class="etiqueta-modal" for="inputDetalles">Detalles adicionales</label>
-          <textarea id="inputDetalles" maxlength="500" class="campo campo--borde textarea-modal" placeholder="Cuéntanos más sobre el problema..."></textarea>
-        </div>
-
-        <footer class="modal-card__acciones">
-          <button type="button" class="btn-modal-cancelar" id="btnCancelarReporte">Cancelar</button>
-          <button type="submit" class="btn btn--primario btn-modal-publicar">Reportar</button>
-        </footer>
-      </form>
-    </div>
-  </div>
-
-  <!-- Aviso al enviar un reporte -->
-  <aside class="toast-reporte" id="toastReporte" role="status" aria-live="polite" hidden>
-    <span class="toast-reporte__icono" aria-hidden="true">&#128276;</span>
-    <strong>¡Gracias por tu reporte!</strong>
-    <p>Los administradores revisarán esta reseña. Te avisaremos si se toma alguna acción.</p>
-  </aside>
 </main>
 
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/reportar.js"></script>
 <script src="js/lugar.js"></script>
 </body>
 </html>

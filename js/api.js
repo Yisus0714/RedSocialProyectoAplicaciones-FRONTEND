@@ -1,5 +1,4 @@
 
-
 const CLAVE_TOKEN = "thespot_token";
 
 /** Devuelve el token guardado o null. */
@@ -48,7 +47,7 @@ class ErrorApi extends Error {
         this.campos = (cuerpo && cuerpo.campos) || null;
     }
 
-    /** Primer mensaje de campo si existesi no, el mensaje general. */
+    /** Primer mensaje de campo si existe; si no, el mensaje general. */
     get detalle() {
         if (this.campos) {
             const primero = Object.values(this.campos)[0];
@@ -60,20 +59,23 @@ class ErrorApi extends Error {
 
 /**
  * Hace una petición a la API.
+ * Si body es un FormData (subida de archivos) se envía tal cual; si no, se envía como JSON.
  */
 async function api(ruta, opciones = {}) {
     const { method = "GET", body, redirigirSi401 = true } = opciones;
     const headers = {};
     const token = obtenerToken();
     if (token) headers["Authorization"] = "Bearer " + token;
-    if (body !== undefined) headers["Content-Type"] = "application/json";
+
+    const esFormData = body instanceof FormData;
+    if (body !== undefined && !esFormData) headers["Content-Type"] = "application/json";
 
     let respuesta;
     try {
         respuesta = await fetch(API_URL + ruta, {
             method,
             headers,
-            body: body !== undefined ? JSON.stringify(body) : undefined,
+            body: body === undefined ? undefined : (esFormData ? body : JSON.stringify(body)),
         });
     } catch (e) {
         throw new ErrorApi(0, { mensaje: "No se pudo conectar con el servidor. ¿Está encendido el backend?" });
@@ -142,6 +144,14 @@ function estrellasHtml(calificacion) {
 function avatarSvg(clase = "avatar avatar--sm", grosor = "1.5") {
     return `<svg class="${clase}" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="${grosor}">
         <circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path></svg>`;
+}
+
+/** Foto de perfil si existe; si no, el avatar genérico. */
+function avatarPerfil(fotoPerfil, clase = "avatar avatar--sm", grosor = "1.5") {
+    const url = urlImagen(fotoPerfil, 300);
+    return url
+        ? `<img class="${clase}" src="${escapar(url)}" alt="Foto de perfil">`
+        : avatarSvg(clase, grosor);
 }
 
 

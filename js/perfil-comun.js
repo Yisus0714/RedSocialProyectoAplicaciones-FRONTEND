@@ -21,6 +21,8 @@ function pintarEncabezadoPerfil(perfil) {
     document.getElementById("statResenas").textContent = perfil.totalResenas;
     document.getElementById("statSeguidores").textContent = perfil.totalSeguidores;
     document.getElementById("statSeguidos").textContent = perfil.totalSeguidos;
+    document.getElementById("perfilAvatar").innerHTML = avatarPerfil(perfil.fotoPerfil, "avatar avatar--profile", "1.2");
+    mostrarMensaje(document.getElementById("perfilBiografia"), perfil.biografia);
 }
 
 /**
@@ -35,12 +37,16 @@ function tarjetaResenaPerfil(r, editable) {
                         <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
                     </svg>
                 </button>` : "";
+    // En reseñas ajenas (perfil público) se puede reportar; en las propias, editar.
+    const botonReportar = editable ? "" : `
+                <button type="button" class="btn-reportar" data-id="${r.id}"
+                    aria-label="Reportar reseña" title="Reportar reseña">!</button>`;
     return `
         <article class="tarjeta-resena-perfil">
             <header class="tarjeta-resena-perfil__autor">
                 ${avatarSvg()}
                 <strong>${escapar(r.autor.nombre || r.autor.username)}</strong>
-                ${botonEditar}
+                ${botonEditar}${botonReportar}
             </header>
 
             <div class="tarjeta-resena-perfil__grid${imagen ? "" : " tarjeta-resena-perfil__grid--sin-imagen"}">

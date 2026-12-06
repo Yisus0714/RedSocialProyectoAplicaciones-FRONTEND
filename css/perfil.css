@@ -727,3 +727,7 @@ body.layout-perfil {
     width: 100%;
   }
 }
+
+/* ----- Biografía y foto de perfil ----- */
+.perfil-biografia { margin: 0 0 var(--espacio-3); font-size: var(--texto-sm); color: #444; overflow-wrap: anywhere; }
+.tarjeta-perfil-resumen__bio { margin: var(--espacio-2) 0 0; font-size: var(--texto-xs); color: #555; text-align: center; overflow-wrap: anywhere; }

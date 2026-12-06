@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/perfil.css">
     <link rel="stylesheet" href="css/configuracion.css">
     <link rel="stylesheet" href="css/modal-usuario.css">
+    <link rel="stylesheet" href="css/lugar.css">
 </head>
 <body>
 
@@ -55,7 +56,7 @@
 <main class="contenedor-perfil">
 
     <section class="tarjeta-perfil-header">
-        <div class="perfil-avatar-wrapper">
+        <div class="perfil-avatar-wrapper" id="perfilAvatar">
             <svg class="avatar avatar--profile" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.2">
                 <circle cx="12" cy="8" r="4"></circle>
                 <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
@@ -66,12 +67,13 @@
             <div class="perfil-nombre-row">
                 <h1 class="perfil-nombre-completo" id="perfilNombre"></h1>
 
-             
+
                 <button type="button" class="btn-accion-seguimiento btn-seguir" id="btnSeguimientoEstado" data-estado="no_siguiendo" hidden>
                     Seguir
                 </button>
             </div>
             <span class="perfil-username" id="perfilUsername"></span>
+            <p class="perfil-biografia" id="perfilBiografia" hidden></p>
 
             <div class="perfil-estadisticas">
                 <div class="stat-box">
@@ -140,6 +142,7 @@
 <script src="js/api.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/perfil-comun.js"></script>
+<script src="js/reportar.js"></script>
 <script src="js/perfil-publico.js"></script>
 </body>
 </html>

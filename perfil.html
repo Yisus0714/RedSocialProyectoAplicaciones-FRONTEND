@@ -62,10 +62,12 @@
     <!-- Header Tarjeta de Usuario -->
     <section class="tarjeta-perfil-header">
         <div class="perfil-avatar-wrapper">
-            <svg class="avatar avatar--profile" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.2">
-                <circle cx="12" cy="8" r="4"></circle>
-                <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-            </svg>
+            <div id="perfilAvatar">
+                <svg class="avatar avatar--profile" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.2">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                </svg>
+            </div>
             <button type="button" class="btn-agregar-avatar" title="Cambiar foto">+</button>
         </div>
 
@@ -75,6 +77,7 @@
                 <a href="configuracion.html" class="btn-configuracion" title="Ajustes">⚙</a>
             </div>
             <span class="perfil-username" id="perfilUsername"></span>
+            <p class="perfil-biografia" id="perfilBiografia" hidden></p>
 
             <div class="perfil-estadisticas">
                 <div class="stat-box">

@@ -183,58 +183,5 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // ----- Modal: reportar reseña -----
-    const modalReporte = document.getElementById("modalReporte");
-    const formReporte = document.getElementById("formReporte");
-    const errorReporte = document.getElementById("errorReporte");
-    const toast = document.getElementById("toastReporte");
-    let resenaAReportar = null;
-    let temporizadorToast = null;
-
-    function abrirModalReporte(idResena) {
-        if (!requiereSesion()) return;
-        resenaAReportar = idResena;
-        formReporte.reset();
-        mostrarMensaje(errorReporte, "");
-        modalReporte.classList.add("modal-overlay--activo");
-    }
-    function cerrarModalReporte() { modalReporte.classList.remove("modal-overlay--activo"); }
-
-    lista.addEventListener("click", function (e) {
-        const boton = e.target.closest(".btn-reportar");
-        if (boton) abrirModalReporte(Number(boton.dataset.id));
-    });
-    document.getElementById("btnCerrarReporte").addEventListener("click", cerrarModalReporte);
-    document.getElementById("btnCancelarReporte").addEventListener("click", cerrarModalReporte);
-    modalReporte.addEventListener("click", e => { if (e.target === modalReporte) cerrarModalReporte(); });
-
-    function mostrarToast() {
-        toast.hidden = false;
-        clearTimeout(temporizadorToast);
-        temporizadorToast = setTimeout(() => { toast.hidden = true; }, 6000);
-    }
-
-    formReporte.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        mostrarMensaje(errorReporte, "");
-        const boton = formReporte.querySelector("button[type=submit]");
-        boton.disabled = true;
-        try {
-            await api("/api/resenas/" + resenaAReportar + "/reportes", {
-                method: "POST",
-                body: {
-                    motivo: document.getElementById("selectMotivo").value,
-                    comentario: document.getElementById("inputDetalles").value.trim(),
-                },
-            });
-            cerrarModalReporte();
-            mostrarToast();
-        } catch (ex) {
-            mostrarMensaje(errorReporte, ex.detalle);
-        } finally {
-            boton.disabled = false;
-        }
-    });
-
     cargarTodo();
 });

@@ -64,6 +64,16 @@
 
         <form id="formConfiguracion" class="configuracion-form">
 
+            <!-- Foto de perfil -->
+            <div class="config-foto">
+                <div id="configAvatar"></div>
+                <div class="config-foto__acciones">
+                    <button type="button" class="btn-foto" id="btnCambiarFoto">Cambiar foto</button>
+                    <button type="button" class="btn-foto btn-foto--quitar" id="btnQuitarFoto" hidden>Quitar foto</button>
+                    <input type="file" id="inputFoto" accept="image/png,image/jpeg,image/webp" hidden>
+                </div>
+            </div>
+
             <!-- Nombres -->
             <div class="grupo-form">
                 <input type="text" name="nombres" class="campo-config" placeholder="Nombres" maxlength="100" required>
@@ -100,6 +110,13 @@
                         <span>Otro</span>
                     </label>
                 </div>
+            </div>
+
+            <!-- Biografía -->
+            <div class="grupo-form">
+                <textarea name="biografia" id="inputBiografia" class="campo-config campo-config--area"
+                          placeholder="Biografía (opcional)" maxlength="160" rows="3"></textarea>
+                <small class="contador-bio"><span id="contadorBio">0</span>/160</small>
             </div>
 
             <!-- Botón Guardar Cambios -->

@@ -152,6 +152,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    // El botón "+" del avatar lleva a Configuración, donde se cambia la foto.
+    const btnFoto = document.querySelector(".btn-agregar-avatar");
+    if (btnFoto) btnFoto.addEventListener("click", () => { location.href = "configuracion.html"; });
+
     cargarEncabezado();
     cargarResenas();
     cargarSeguimiento();

@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/perfil.css">
     <link rel="stylesheet" href="css/configuracion.css">
     <link rel="stylesheet" href="css/modal-usuario.css">
+    <link rel="stylesheet" href="css/lugar.css">
 </head>
 <body>
 
@@ -53,112 +54,114 @@
 </header>
 
 <main>
-  <div class="cuerpo-feed">
+    <div class="cuerpo-feed">
 
-    <aside class="sidebar-perfil">
-      <div class="tarjeta-perfil-resumen">
-        <div class="tarjeta-perfil-resumen__avatar-wrapper">
-          <svg class="avatar avatar--lg" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-          </svg>
-        </div>
+        <aside class="sidebar-perfil">
+            <div class="tarjeta-perfil-resumen">
+                <div class="tarjeta-perfil-resumen__avatar-wrapper" id="resumenAvatar">
+                    <svg class="avatar avatar--lg" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                </div>
 
-        <h3 class="tarjeta-perfil-resumen__nombre" id="resumenNombre"></h3>
-        <span class="tarjeta-perfil-resumen__handle" id="resumenHandle"></span>
-        <div class="tarjeta-perfil-resumen__stats">
-          <div class="stat-item">
-            <strong class="stat-item__valor" id="resumenSeguidores">0</strong>
-            <span class="stat-item__etiqueta">Seguidores</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <strong class="stat-item__valor" id="resumenSeguidos">0</strong>
-            <span class="stat-item__etiqueta">Seguidos</span>
-          </div>
-        </div>
-      </div>
+                <h3 class="tarjeta-perfil-resumen__nombre" id="resumenNombre"></h3>
+                <span class="tarjeta-perfil-resumen__handle" id="resumenHandle"></span>
+                <p class="tarjeta-perfil-resumen__bio" id="resumenBio" hidden></p>
+                <div class="tarjeta-perfil-resumen__stats">
+                    <div class="stat-item">
+                        <strong class="stat-item__valor" id="resumenSeguidores">0</strong>
+                        <span class="stat-item__etiqueta">Seguidores</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <strong class="stat-item__valor" id="resumenSeguidos">0</strong>
+                        <span class="stat-item__etiqueta">Seguidos</span>
+                    </div>
+                </div>
+            </div>
 
-      <footer class="sidebar-perfil__footer">
-        <p>Acerca de • Privacidad • Normas</p>
-        <p>© 2026 The Spot</p>
-      </footer>
-    </aside>
+            <footer class="sidebar-perfil__footer">
+                <p>Acerca de • Privacidad • Normas</p>
+                <p>© 2026 The Spot</p>
+            </footer>
+        </aside>
 
-    <section class="contenido-feed">
-      <div class="contenido-feed__header">
-        <div class="feed-titulos">
-          <h1 class="contenido-feed__titulo">Tu comunidad</h1>
-          <p class="saludo-movil" id="saludoMovil"></p>
-        </div>
+        <section class="contenido-feed">
+            <div class="contenido-feed__header">
+                <div class="feed-titulos">
+                    <h1 class="contenido-feed__titulo">Tu comunidad</h1>
+                    <p class="saludo-movil" id="saludoMovil"></p>
+                </div>
 
-        <button type="button" class="btn btn--primario btn-crear-resena" id="btnAbrirModal">
-          <span class="btn-crear-resena__icono">+</span>
-          <span>Crear reseña</span>
-        </button>
-      </div>
+                <button type="button" class="btn btn--primario btn-crear-resena" id="btnAbrirModal">
+                    <span class="btn-crear-resena__icono">+</span>
+                    <span>Crear reseña</span>
+                </button>
+            </div>
 
-      <p id="avisoFeed" class="mensaje-exito" role="status" hidden></p>
-      <p id="errorFeed" class="texto-error" role="alert" hidden></p>
+            <p id="avisoFeed" class="mensaje-exito" role="status" hidden></p>
+            <p id="errorFeed" class="texto-error" role="alert" hidden></p>
 
-      <section class="lista-resenas-feed" id="listaResenasFeed"></section>
-    </section>
-  </div>
-
-  <div class="modal-overlay" id="modalCrearResena">
-    <div class="modal-card">
-      <header class="modal-card__header">
-        <div class="modal-card__titulos">
-          <h2 class="modal-card__titulo">COMPARTIR RESEÑA</h2>
-          <p class="modal-card__subtitulo">Tu opinión ayuda a otras personas a descubrir grandes lugares.</p>
-        </div>
-        <button type="button" class="modal-card__btn-cerrar" id="btnCerrarModal" aria-label="Cerrar">&times;</button>
-      </header>
-
-      <form class="modal-card__form" id="formCrearResena" novalidate>
-        <p id="errorCrearResena" class="texto-error" role="alert" hidden></p>
-
-        <div class="grupo-form">
-          <label class="etiqueta-modal" for="inputLugar">Seleccionar lugar</label>
-          <div class="campo-busqueda-modal">
-            <svg class="busqueda-icono" viewBox="0 0 24 24" fill="none" stroke="#A0A0A0" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="inputLugar" name="lugar" list="listaLugares" class="campo campo--borde" placeholder="Buscar..." autocomplete="off" required>
-            <datalist id="listaLugares"></datalist>
-          </div>
-        </div>
-
-        <div class="seccion-estrellas-modal">
-          <h3 class="estrellas-pregunta">¿Cómo fue tu experiencia?</h3>
-          <div class="estrellas-selector" id="estrellasSelector">
-            <span class="estrella-interactiva" data-val="1">☆</span>
-            <span class="estrella-interactiva" data-val="2">☆</span>
-            <span class="estrella-interactiva" data-val="3">☆</span>
-            <span class="estrella-interactiva" data-val="4">☆</span>
-            <span class="estrella-interactiva" data-val="5">☆</span>
-          </div>
-          <input type="hidden" name="calificacion" id="inputCalificacion" value="0">
-        </div>
-
-        <div class="grupo-form">
-          <label class="etiqueta-modal" for="inputTexto">Comentario / Reseña</label>
-          <textarea id="inputTexto" name="texto" maxlength="1000" class="campo campo--borde textarea-modal" placeholder="Cuenta tu experiencia en este lugar..." required></textarea>
-        </div>
-
-        <footer class="modal-card__acciones">
-          <button type="button" class="btn-modal-cancelar" id="btnCancelarModal">Cancelar</button>
-          <button type="submit" class="btn btn--primario btn-modal-publicar">Publicar</button>
-        </footer>
-      </form>
+            <section class="lista-resenas-feed" id="listaResenasFeed"></section>
+        </section>
     </div>
-  </div>
+
+    <div class="modal-overlay" id="modalCrearResena">
+        <div class="modal-card">
+            <header class="modal-card__header">
+                <div class="modal-card__titulos">
+                    <h2 class="modal-card__titulo">COMPARTIR RESEÑA</h2>
+                    <p class="modal-card__subtitulo">Tu opinión ayuda a otras personas a descubrir grandes lugares.</p>
+                </div>
+                <button type="button" class="modal-card__btn-cerrar" id="btnCerrarModal" aria-label="Cerrar">&times;</button>
+            </header>
+
+            <form class="modal-card__form" id="formCrearResena" novalidate>
+                <p id="errorCrearResena" class="texto-error" role="alert" hidden></p>
+
+                <div class="grupo-form">
+                    <label class="etiqueta-modal" for="inputLugar">Seleccionar lugar</label>
+                    <div class="campo-busqueda-modal">
+                        <svg class="busqueda-icono" viewBox="0 0 24 24" fill="none" stroke="#A0A0A0" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="inputLugar" name="lugar" list="listaLugares" class="campo campo--borde" placeholder="Buscar..." autocomplete="off" required>
+                        <datalist id="listaLugares"></datalist>
+                    </div>
+                </div>
+
+                <div class="seccion-estrellas-modal">
+                    <h3 class="estrellas-pregunta">¿Cómo fue tu experiencia?</h3>
+                    <div class="estrellas-selector" id="estrellasSelector">
+                        <span class="estrella-interactiva" data-val="1">☆</span>
+                        <span class="estrella-interactiva" data-val="2">☆</span>
+                        <span class="estrella-interactiva" data-val="3">☆</span>
+                        <span class="estrella-interactiva" data-val="4">☆</span>
+                        <span class="estrella-interactiva" data-val="5">☆</span>
+                    </div>
+                    <input type="hidden" name="calificacion" id="inputCalificacion" value="0">
+                </div>
+
+                <div class="grupo-form">
+                    <label class="etiqueta-modal" for="inputTexto">Comentario / Reseña</label>
+                    <textarea id="inputTexto" name="texto" maxlength="1000" class="campo campo--borde textarea-modal" placeholder="Cuenta tu experiencia en este lugar..." required></textarea>
+                </div>
+
+                <footer class="modal-card__acciones">
+                    <button type="button" class="btn-modal-cancelar" id="btnCancelarModal">Cancelar</button>
+                    <button type="submit" class="btn btn--primario btn-modal-publicar">Publicar</button>
+                </footer>
+            </form>
+        </div>
+    </div>
 </main>
 
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/reportar.js"></script>
 <script src="js/feed.js"></script>
 </body>
 </html>

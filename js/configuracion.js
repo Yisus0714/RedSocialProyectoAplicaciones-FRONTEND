@@ -14,7 +14,58 @@ document.addEventListener("DOMContentLoaded", function () {
             form.fechaNacimiento.value = perfil.fechaNacimiento;
         }
         form.querySelectorAll("input[name=genero]").forEach(r => { r.checked = r.value === perfil.genero; });
+        form.biografia.value = perfil.biografia || "";
+        document.getElementById("contadorBio").textContent = form.biografia.value.length;
+        pintarFoto(perfil);
     }
+
+    // ----- Foto de perfil -----
+    const btnQuitar = document.getElementById("btnQuitarFoto");
+    const inputFoto = document.getElementById("inputFoto");
+
+    function pintarFoto(perfil) {
+        document.getElementById("configAvatar").innerHTML = avatarPerfil(perfil.fotoPerfil, "avatar avatar--lg", "1.2");
+        btnQuitar.hidden = !perfil.fotoPerfil;
+    }
+
+    form.biografia.addEventListener("input", () => {
+        document.getElementById("contadorBio").textContent = form.biografia.value.length;
+    });
+
+    document.getElementById("btnCambiarFoto").addEventListener("click", () => inputFoto.click());
+
+    inputFoto.addEventListener("change", async () => {
+        const archivo = inputFoto.files[0];
+        if (!archivo) return;
+        mostrarMensaje(aviso, "");
+        mostrarMensaje(error, "");
+        if (archivo.size > 10 * 1024 * 1024) {
+            mostrarMensaje(error, "La imagen no puede pasar de 10 MB.");
+            inputFoto.value = "";
+            return;
+        }
+        const datos = new FormData();
+        datos.append("imagen", archivo);   // el nombre del campo debe ser "imagen"
+        try {
+            pintarFoto(await api("/api/usuarios/me/foto", { method: "PUT", body: datos }));
+            mostrarMensaje(aviso, "Foto actualizada ✔");
+        } catch (ex) {
+            mostrarMensaje(error, ex.detalle);
+        } finally {
+            inputFoto.value = "";
+        }
+    });
+
+    btnQuitar.addEventListener("click", async () => {
+        mostrarMensaje(aviso, "");
+        mostrarMensaje(error, "");
+        try {
+            pintarFoto(await api("/api/usuarios/me/foto", { method: "DELETE" }));
+            mostrarMensaje(aviso, "Foto eliminada ✔");
+        } catch (ex) {
+            mostrarMensaje(error, ex.detalle);
+        }
+    });
 
     async function cargar() {
         try {
@@ -35,6 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
             apellidos: form.apellidos.value.trim(),
             fechaNacimiento: form.fechaNacimiento.value,
             genero: genero ? genero.value : null,
+            biografia: form.biografia.value.trim(),   // puede ir vacía para borrarla
         };
         if (!datos.nombres || !datos.apellidos || !datos.fechaNacimiento || !datos.genero) {
             mostrarMensaje(error, "Completa todos los campos.");
