@@ -73,23 +73,24 @@
                 <h1 class="perfil-nombre-completo" id="perfilNombre"></h1>
 
                 <!-- Botón de Acción Estado de Seguimiento -->
-                <button type="button" class="btn-accion-seguimiento btn-dejar-seguir" id="btnSeguimientoEstado" data-estado="siguiendo" data-handle="@mariiana1">
-                    Dejar de seguir
+                <!-- perfil-publico.js decide si muestra "Seguir" o "Dejar de seguir". -->
+                <button type="button" class="btn-accion-seguimiento btn-seguir" id="btnSeguimientoEstado" data-estado="no_siguiendo" hidden>
+                    Seguir
                 </button>
             </div>
             <span class="perfil-username" id="perfilUsername"></span>
 
             <div class="perfil-estadisticas">
                 <div class="stat-box">
-                    <strong>13</strong>
+                    <strong id="statResenas">0</strong>
                     <span>Reseñas</span>
                 </div>
                 <div class="stat-box">
-                    <strong id="statSeguidores">38</strong>
+                    <strong id="statSeguidores">0</strong>
                     <span>Seguidores</span>
                 </div>
                 <div class="stat-box">
-                    <strong>19</strong>
+                    <strong id="statSeguidos">0</strong>
                     <span>Seguidos</span>
                 </div>
             </div>
@@ -107,74 +108,23 @@
 
     <!-- Pestaña 1: Reseñas Públicas -->
     <section id="tabResenasPublicas" class="tab-contenido tab-contenido--activo">
-        <article class="tarjeta-resena-perfil">
-            <header class="tarjeta-resena-perfil__autor">
-                <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-                    <circle cx="12" cy="8" r="4"></circle>
-                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-                </svg>
-                <strong>Mariana</strong>
-            </header>
-
-            <div class="tarjeta-resena-perfil__grid">
-                <div class="resena-info-superior">
-                    <h2 class="lugar-titulo"><a href="#">Parque Nacional de Grand Teton</a></h2>
-                    <div class="lugar-meta">
-                        <span>Categoría: <strong>Parque</strong></span>
-                        <span class="lugar-meta__ubicacion">📍 <strong>Wyoming, EU</strong></span>
-                    </div>
-                    <p class="resena-texto">
-                        “Grand Teton es uno de esos lugares que te recuerda lo increíble que puede ser la naturaleza cuando se mantiene intacta.”
-                    </p>
-                </div>
-
-                <div class="tarjeta-resena-perfil__media">
-                    <img src="img/grand-teton.jpg" alt="Grand Teton" class="tarjeta-resena-perfil__img">
-                </div>
-            </div>
-        </article>
+        <!-- perfil-publico.js pinta aquí GET /api/resenas?autor={username} -->
+        <div id="listaResenas"></div>
+        <p id="resenasVacio" class="resenas-vacio" hidden>Este usuario todavía no ha compartido reseñas.</p>
     </section>
 
-    <!-- Pestañas secundarias MOCK -->
+    <!-- Pestañas Seguidores y Seguidos -->
     <section id="tabSeguidoresPublicos" class="tab-contenido">
         <div class="tarjeta-lista-usuarios">
-            <h3 class="lista-usuarios-titulo">Seguidores de Mariana</h3>
-            <ul class="lista-usuarios">
-                <li class="usuario-item">
-                    <div class="usuario-info-box">
-                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-                            <circle cx="12" cy="8" r="4"></circle>
-                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-                        </svg>
-                        <div>
-                            <strong class="usuario-nombre">Ramses</strong>
-                            <span class="usuario-handle">@rams3s</span>
-                        </div>
-                    </div>
-                    <a href="perfil-publico.html?u=rams3s" class="btn-usuario-accion btn-ver-perfil">Ver perfil</a>
-                </li>
-            </ul>
+            <h3 class="lista-usuarios-titulo" id="tituloSeguidores">Seguidores</h3>
+            <ul class="lista-usuarios" id="listaSeguidores"></ul>
         </div>
     </section>
 
     <section id="tabSeguidosPublicos" class="tab-contenido">
         <div class="tarjeta-lista-usuarios">
-            <h3 class="lista-usuarios-titulo">Seguidos por Mariana</h3>
-            <ul class="lista-usuarios">
-                <li class="usuario-item">
-                    <div class="usuario-info-box">
-                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-                            <circle cx="12" cy="8" r="4"></circle>
-                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-                        </svg>
-                        <div>
-                            <strong class="usuario-nombre">Jesús</strong>
-                            <span class="usuario-handle">@jesus101</span>
-                        </div>
-                    </div>
-                    <a href="perfil-publico.html?u=jesus101" class="btn-usuario-accion btn-ver-perfil">Ver perfil</a>
-                </li>
-            </ul>
+            <h3 class="lista-usuarios-titulo" id="tituloSeguidos">Seguidos</h3>
+            <ul class="lista-usuarios" id="listaSeguidos"></ul>
         </div>
     </section>
 
@@ -190,7 +140,7 @@
                 </svg>
             </div>
 
-            <h2 class="unfollow-pregunta">¿Deseas dejar de seguir a <span id="unfollowTargetHandlePublico">@mariiana1</span>?</h2>
+            <h2 class="unfollow-pregunta">¿Deseas dejar de seguir a <span id="unfollowTargetHandlePublico"></span>?</h2>
             <p class="unfollow-subtexto">Sus posts ya no apareceran en tu feed</p>
 
             <button type="button" class="btn-confirmar-unfollow" id="btnConfirmarUnfollowPublico">Dejar de seguir</button>
@@ -201,6 +151,7 @@
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/perfil-comun.js"></script>
 <script src="js/perfil-publico.js"></script>
 </body>
 </html>

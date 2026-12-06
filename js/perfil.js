@@ -1,75 +1,57 @@
 /**
- * Mi Perfil. Hace con fetch lo mismo que antes hacía UsuarioController con Thymeleaf:
- *  - GET /api/usuarios/me              -> nombre y @usuario del encabezado
- *  - GET /api/resenas?autor={usuario}  -> pestaña Reseñas
- *  - PATCH /api/resenas/{id}           -> editar reseña
- *  - DELETE /api/resenas/{id}          -> eliminar reseña
- * Las estadísticas y las pestañas Seguidores/Seguidos se quedan como estaban en el proyecto.
+ * Mi Perfil:
+ *  - GET /api/usuarios/me                        -> encabezado y estadísticas
+ *  - GET /api/resenas?autor={usuario}            -> pestaña Reseñas
+ *  - GET /api/usuarios/{usuario}/seguidores      -> pestaña Seguidores
+ *  - GET /api/usuarios/{usuario}/seguidos        -> pestaña Seguidos
+ *  - PATCH /api/resenas/{id}                     -> editar reseña
+ *  - DELETE /api/resenas/{id}                    -> eliminar reseña
+ *  - DELETE /api/usuarios/me/seguidos/{username} -> dejar de seguir
+ * Requiere api.js y perfil-comun.js.
  */
 document.addEventListener("DOMContentLoaded", function () {
     const username = requerirSesion();
     if (!username) return;
+    iniciarPestanas();
 
     const aviso = document.getElementById("avisoResena");
     const error = document.getElementById("errorResena");
     const listaResenas = document.getElementById("listaResenas");
     const resenasVacio = document.getElementById("resenasVacio");
+    const listaSeguidores = document.getElementById("listaSeguidores");
+    const listaSeguidos = document.getElementById("listaSeguidos");
 
     let resenas = [];
     let resenaSeleccionada = null;
+    let usuarioPorDejar = null;
 
     async function cargarEncabezado() {
         try {
-            const perfil = await api("/api/usuarios/me");
-            document.getElementById("perfilNombre").textContent = `${perfil.nombres || ""} ${perfil.apellidos || ""}`.trim();
-            document.getElementById("perfilUsername").textContent = "@" + perfil.username;
+            pintarEncabezadoPerfil(await api("/api/usuarios/me"));
         } catch (ex) {
             mostrarMensaje(error, ex.detalle);
         }
     }
 
-    /** Misma tarjeta que generaba el th:each de la plantilla. */
-    function tarjeta(r) {
-        const imagen = urlImagen(r.lugar.imagen);
-        return `
-        <article class="tarjeta-resena-perfil">
-            <header class="tarjeta-resena-perfil__autor">
-                ${avatarSvg()}
-                <strong>${escapar(r.autor.nombre)}</strong>
-
-                <!-- Todas las reseñas de Mi Perfil son del usuario, por eso todas se pueden editar. -->
-                <button type="button" class="btn-editar-resena" title="Editar reseña" aria-label="Editar reseña" data-id="${r.id}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M12 20h9"></path>
-                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-                    </svg>
-                </button>
-            </header>
-
-            <div class="tarjeta-resena-perfil__grid${imagen ? "" : " tarjeta-resena-perfil__grid--sin-imagen"}">
-                <div class="resena-info-superior">
-                    <h2 class="lugar-titulo"><a href="#">${escapar(r.lugar.nombre)}</a></h2>
-                    <div class="lugar-meta">
-                        <span>Categoría: <strong>${escapar(r.lugar.categoria)}</strong></span>
-                        <span class="lugar-meta__ubicacion">📍 <strong>${escapar(r.lugar.direccion)}</strong></span>
-                    </div>
-                    <div class="estrellas" aria-label="${r.calificacion} de 5 estrellas">${estrellasHtml(r.calificacion)}</div>
-                    <p class="resena-texto">“${escapar(r.texto)}”</p>
-                    <span class="resena-fecha">${formatoFecha(r.fecha)}</span>
-                </div>
-
-                ${imagen ? `<div class="tarjeta-resena-perfil__media">
-                    <img src="${escapar(imagen)}" alt="${escapar(r.lugar.nombre)}" class="tarjeta-resena-perfil__img">
-                </div>` : ""}
-            </div>
-        </article>`;
-    }
-
     async function cargarResenas() {
         try {
             resenas = await api("/api/resenas?autor=" + encodeURIComponent(username));
-            listaResenas.innerHTML = resenas.map(tarjeta).join("");
+            listaResenas.innerHTML = resenas.map(r => tarjetaResenaPerfil(r, true)).join("");
             resenasVacio.hidden = resenas.length > 0;
+        } catch (ex) {
+            mostrarMensaje(error, ex.detalle);
+        }
+    }
+
+    async function cargarSeguimiento() {
+        const u = encodeURIComponent(username);
+        try {
+            const [seguidores, seguidos] = await Promise.all([
+                api(`/api/usuarios/${u}/seguidores`),
+                api(`/api/usuarios/${u}/seguidos`),
+            ]);
+            pintarListaUsuarios(listaSeguidores, seguidores, username, false, "Aún no tienes seguidores.");
+            pintarListaUsuarios(listaSeguidos, seguidos, username, true, "Aún no sigues a nadie.");
         } catch (ex) {
             mostrarMensaje(error, ex.detalle);
         }
@@ -145,6 +127,7 @@ document.addEventListener("DOMContentLoaded", function () {
             mostrarMensaje(error, "");
             mostrarMensaje(aviso, "Reseña eliminada correctamente.");
             cargarResenas();
+            cargarEncabezado();
         } catch (ex) {
             mostrarMensaje(aviso, "");
             mostrarMensaje(error, ex.detalle);
@@ -153,41 +136,33 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // ----- Pestañas y modal "Dejar de seguir" (igual que el script que tenía la plantilla) -----
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const tabContenidos = document.querySelectorAll(".tab-contenido");
-
-    tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-            const targetId = btn.getAttribute("data-target");
-            tabBtns.forEach(b => b.classList.remove("tab-btn--activo"));
-            tabContenidos.forEach(c => c.classList.remove("tab-contenido--activo"));
-
-            btn.classList.add("tab-btn--activo");
-            document.getElementById(targetId).classList.add("tab-contenido--activo");
-        });
-    });
-
+    // ----- Dejar de seguir (pestaña Seguidos) -----
     const modalUnfollow = document.getElementById("modalDejarSeguir");
-    const btnCerrarUnfollow = document.getElementById("btnCerrarUnfollow");
-    const targetHandleSpan = document.getElementById("unfollowTargetHandle");
+    function cerrarModalUnfollow() { modalUnfollow.classList.remove("modal-unfollow-overlay--activo"); }
 
-    document.querySelectorAll(".btn-dejar-seguir").forEach(btn => {
-        btn.addEventListener("click", () => {
-            targetHandleSpan.textContent = btn.getAttribute("data-handle");
-            modalUnfollow.classList.add("modal-unfollow-overlay--activo");
-        });
+    listaSeguidos.addEventListener("click", e => {
+        const btn = e.target.closest(".btn-dejar-seguir");
+        if (!btn) return;
+        usuarioPorDejar = btn.dataset.username;
+        document.getElementById("unfollowTargetHandle").textContent = "@" + usuarioPorDejar;
+        modalUnfollow.classList.add("modal-unfollow-overlay--activo");
     });
+    document.getElementById("btnCerrarUnfollow").addEventListener("click", cerrarModalUnfollow);
+    modalUnfollow.addEventListener("click", e => { if (e.target === modalUnfollow) cerrarModalUnfollow(); });
 
-    function cerrarModalUnfollow() {
-        modalUnfollow.classList.remove("modal-unfollow-overlay--activo");
-    }
-
-    if (btnCerrarUnfollow) btnCerrarUnfollow.addEventListener("click", cerrarModalUnfollow);
-    modalUnfollow.addEventListener("click", (e) => {
-        if (e.target === modalUnfollow) cerrarModalUnfollow();
+    document.getElementById("btnConfirmarUnfollow").addEventListener("click", async () => {
+        try {
+            await api("/api/usuarios/me/seguidos/" + encodeURIComponent(usuarioPorDejar), { method: "DELETE" });
+            cargarSeguimiento();
+            cargarEncabezado();
+        } catch (ex) {
+            mostrarMensaje(error, ex.detalle);
+        } finally {
+            cerrarModalUnfollow();
+        }
     });
 
     cargarEncabezado();
     cargarResenas();
+    cargarSeguimiento();
 });

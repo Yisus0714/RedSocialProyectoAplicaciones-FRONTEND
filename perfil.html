@@ -78,15 +78,15 @@
 
             <div class="perfil-estadisticas">
                 <div class="stat-box">
-                    <strong>20</strong>
+                    <strong id="statResenas">0</strong>
                     <span>Reseñas</span>
                 </div>
                 <div class="stat-box">
-                    <strong>40</strong>
+                    <strong id="statSeguidores">0</strong>
                     <span>Seguidores</span>
                 </div>
                 <div class="stat-box">
-                    <strong>25</strong>
+                    <strong id="statSeguidos">0</strong>
                     <span>Seguidos</span>
                 </div>
             </div>
@@ -118,54 +118,8 @@
         <div class="tarjeta-lista-usuarios">
             <h3 class="lista-usuarios-titulo">Seguidores</h3>
 
-            <ul class="lista-usuarios">
-                <li class="usuario-item">
-                    <div class="usuario-info-box">
-                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-                            <circle cx="12" cy="8" r="4"></circle>
-                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-                        </svg>
-                        <div>
-                            <strong class="usuario-nombre">Mariana</strong>
-                            <span class="usuario-handle">@mariiana1</span>
-                        </div>
-                    </div>
-                    <a href="perfil-publico.html?u=mariiana1" class="btn-usuario-accion btn-ver-perfil">Ver perfil</a>
-                </li>
-
-                <li class="usuario-item">
-                    <div class="usuario-info-box">
-                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-                            <circle cx="12" cy="8" r="4"></circle>
-                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-                        </svg>
-                        <div>
-                            <strong class="usuario-nombre">Ramses</strong>
-                            <span class="usuario-handle">@rams3s</span>
-                        </div>
-                    </div>
-                    <a href="perfil-publico.html?u=rams3s" class="btn-usuario-accion btn-ver-perfil">Ver perfil</a>
-                </li>
-
-                <li class="usuario-item">
-                    <div class="usuario-info-box">
-                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-                            <circle cx="12" cy="8" r="4"></circle>
-                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-                        </svg>
-                        <div>
-                            <strong class="usuario-nombre">Jesús</strong>
-                            <span class="usuario-handle">@jesus101</span>
-                        </div>
-                    </div>
-                    <a href="perfil-publico.html?u=jesus101" class="btn-usuario-accion btn-ver-perfil">Ver perfil</a>
-                </li>
-            </ul>
-
-            <div class="lista-paginacion">
-                <button type="button" class="pag-btn">&lt;</button>
-                <button type="button" class="pag-btn">&gt;</button>
-            </div>
+            <!-- perfil.js pinta aquí la lista con fetch. -->
+            <ul class="lista-usuarios" id="listaSeguidores"></ul>
         </div>
     </section>
 
@@ -174,54 +128,8 @@
         <div class="tarjeta-lista-usuarios">
             <h3 class="lista-usuarios-titulo">Seguidos</h3>
 
-            <ul class="lista-usuarios">
-                <li class="usuario-item">
-                    <div class="usuario-info-box">
-                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-                            <circle cx="12" cy="8" r="4"></circle>
-                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-                        </svg>
-                        <div>
-                            <strong class="usuario-nombre">Mariana</strong>
-                            <span class="usuario-handle">@mariiana1</span>
-                        </div>
-                    </div>
-                    <button type="button" class="btn-usuario-accion btn-dejar-seguir" data-handle="@mariiana1">Dejar de seguir</button>
-                </li>
-
-                <li class="usuario-item">
-                    <div class="usuario-info-box">
-                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-                            <circle cx="12" cy="8" r="4"></circle>
-                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-                        </svg>
-                        <div>
-                            <strong class="usuario-nombre">Ramses</strong>
-                            <span class="usuario-handle">@rams3s</span>
-                        </div>
-                    </div>
-                    <button type="button" class="btn-usuario-accion btn-dejar-seguir" data-handle="@rams3s">Dejar de seguir</button>
-                </li>
-
-                <li class="usuario-item">
-                    <div class="usuario-info-box">
-                        <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-                            <circle cx="12" cy="8" r="4"></circle>
-                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-                        </svg>
-                        <div>
-                            <strong class="usuario-nombre">Jesús</strong>
-                            <span class="usuario-handle">@jesus101</span>
-                        </div>
-                    </div>
-                    <button type="button" class="btn-usuario-accion btn-dejar-seguir" data-handle="@jesus101">Dejar de seguir</button>
-                </li>
-            </ul>
-
-            <div class="lista-paginacion">
-                <button type="button" class="pag-btn">&lt;</button>
-                <button type="button" class="pag-btn">&gt;</button>
-            </div>
+            <!-- perfil.js pinta aquí la lista con fetch. -->
+            <ul class="lista-usuarios" id="listaSeguidos"></ul>
         </div>
     </section>
 
@@ -302,7 +210,7 @@
                 </svg>
             </div>
 
-            <h2 class="unfollow-pregunta">¿Deseas dejar de seguir a <span id="unfollowTargetHandle">@mariiana1</span>?</h2>
+            <h2 class="unfollow-pregunta">¿Deseas dejar de seguir a <span id="unfollowTargetHandle"></span>?</h2>
             <p class="unfollow-subtexto">Sus posts ya no apareceran en tu feed</p>
 
             <button type="button" class="btn-confirmar-unfollow" id="btnConfirmarUnfollow">Dejar de seguir</button>
@@ -313,6 +221,7 @@
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/perfil-comun.js"></script>
 <script src="js/perfil.js"></script>
 </body>
 </html>

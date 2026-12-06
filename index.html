@@ -105,52 +105,11 @@
         </button>
       </div>
 
-      <section class="lista-resenas-feed">
-        <!-- DATOS MOCK / DINÁMICOS DE RESEÑAS -->
-        <article class="tarjeta-resena-feed">
-          <header class="tarjeta-resena-feed__autor">
-            <svg class="avatar avatar--sm" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="1.5">
-              <circle cx="12" cy="8" r="4"></circle>
-              <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
-            </svg>
-            <div class="autor-info">
-              <strong class="autor-info__nombre">Mariana</strong>
-              <span class="autor-info__estado">Seguido</span>
-            </div>
-          </header>
+      <p id="avisoFeed" class="mensaje-exito" role="status" hidden></p>
+      <p id="errorFeed" class="texto-error" role="alert" hidden></p>
 
-          <div class="tarjeta-resena-feed__grid">
-            <div class="resena-info-superior">
-              <h2 class="lugar-titulo"><a href="#">Parque Nacional de Grand Teton</a></h2>
-              <div class="lugar-meta">
-                <span>Categoría: <strong>Parque</strong></span>
-                <span class="lugar-meta__ubicacion">📍 <strong>Wyoming, EU</strong></span>
-              </div>
-              <p class="resena-texto">
-                “Grand Teton es uno de esos lugares que te recuerda lo increíble que puede ser la naturaleza cuando se mantiene intacta.”
-              </p>
-            </div>
-
-            <div class="tarjeta-resena-feed__media">
-              <img src="img/grand-teton.jpg" alt="Grand Teton" class="tarjeta-resena-feed__img">
-            </div>
-
-            <div class="resena-info-inferior">
-              <div class="resena-calificacion">
-                <div class="estrellas">
-                  <span class="estrella estrella--llena"></span>
-                  <span class="estrella estrella--llena"></span>
-                  <span class="estrella estrella--llena"></span>
-                  <span class="estrella estrella--llena"></span>
-                  <span class="estrella estrella--vacia"></span>
-                </div>
-                <span class="calificacion-numero">4.0</span>
-              </div>
-              <div class="tarjeta-resena-feed__fecha">01/10/2026</div>
-            </div>
-          </div>
-        </article>
-      </section>
+      <!-- feed.js pinta aquí las reseñas de GET /api/resenas?seguidoPor={usuario} -->
+      <section class="lista-resenas-feed" id="listaResenasFeed"></section>
     </section>
   </div>
 
@@ -165,18 +124,20 @@
         <button type="button" class="modal-card__btn-cerrar" id="btnCerrarModal" aria-label="Cerrar">&times;</button>
       </header>
 
-      <!-- Pendiente (integrante 1): conectar este formulario con POST /api/resenas. -->
-      <form class="modal-card__form">
+      <!-- feed.js manda POST /api/resenas con fetch. -->
+      <form class="modal-card__form" id="formCrearResena" novalidate>
+        <p id="errorCrearResena" class="texto-error" role="alert" hidden></p>
 
         <!-- Selección de lugar -->
         <div class="grupo-form">
-          <label class="etiqueta-modal">Seleccionar lugar</label>
+          <label class="etiqueta-modal" for="inputLugar">Seleccionar lugar</label>
           <div class="campo-busqueda-modal">
             <svg class="busqueda-icono" viewBox="0 0 24 24" fill="none" stroke="#A0A0A0" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" name="lugar" class="campo campo--borde" placeholder="Buscar..." required>
+            <input type="text" id="inputLugar" name="lugar" list="listaLugares" class="campo campo--borde" placeholder="Buscar..." autocomplete="off" required>
+            <datalist id="listaLugares"></datalist>
           </div>
         </div>
 
@@ -190,13 +151,13 @@
             <span class="estrella-interactiva" data-val="4">☆</span>
             <span class="estrella-interactiva" data-val="5">☆</span>
           </div>
-          <input type="hidden" name="calificacion" id="inputCalificacion" value="0" required>
+          <input type="hidden" name="calificacion" id="inputCalificacion" value="0">
         </div>
 
         <!-- Comentario -->
         <div class="grupo-form">
-          <label class="etiqueta-modal">Comentario / Reseña</label>
-          <textarea name="comentario" class="campo campo--borde textarea-modal" placeholder="Cuenta tu experiencia en este lugar..." required></textarea>
+          <label class="etiqueta-modal" for="inputTexto">Comentario / Reseña</label>
+          <textarea id="inputTexto" name="texto" maxlength="1000" class="campo campo--borde textarea-modal" placeholder="Cuenta tu experiencia en este lugar..." required></textarea>
         </div>
 
         <!-- Acciones -->

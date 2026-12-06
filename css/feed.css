@@ -417,3 +417,9 @@ body.layout-feed {
     align-self: flex-end;
   }
 }
+.tarjeta-resena-feed__grid--sin-imagen {
+  grid-template-columns: 1fr !important;
+  grid-template-areas:
+    "superior"
+    "inferior" !important;
+}
