@@ -44,7 +44,7 @@ function tarjetaResenaPerfil(r, editable) {
     return `
         <article class="tarjeta-resena-perfil">
             <header class="tarjeta-resena-perfil__autor">
-                ${avatarSvg()}
+                ${avatarPerfil(r.autor.fotoPerfil)}
                 <strong>${escapar(r.autor.nombre || r.autor.username)}</strong>
                 ${botonEditar}${botonReportar}
             </header>

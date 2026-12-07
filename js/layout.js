@@ -16,4 +16,16 @@ document.addEventListener("DOMContentLoaded", function () {
             cerrarSesion();
         });
     });
+    const btnAvatar = document.querySelector(".header-feed__avatar-btn");
+    if(btnAvatar && obtenerToken()){
+        api("/api/usuarios/me",{redirigirSi401:false})
+        .then(function(perfil){
+            if(perfil.fotoPerfil){
+                btnAvatar.innerHTML=avatarPerfil(perfil.fotoPerfil);
+
+            }
+        }).catch(function(){
+
+        });
+    }
 });

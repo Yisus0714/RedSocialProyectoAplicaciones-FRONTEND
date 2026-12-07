@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return `
         <article class="tarjeta-resena-feed">
           <header class="tarjeta-resena-feed__autor">
-            ${avatarSvg()}
+            ${avatarPerfil(r.autor.fotoPerfil)}
             <div class="autor-info">
               <strong class="autor-info__nombre"><a href="${enlaceAutor}">${escapar(r.autor.nombre || r.autor.username)}</a></strong>
               <span class="autor-info__estado">Seguido</span>
