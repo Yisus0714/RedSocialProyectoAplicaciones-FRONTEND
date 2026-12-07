@@ -35,6 +35,7 @@ the-spot-frontend/
 ├── login.html            Iniciar sesión
 ├── registro.html         Registro
 ├── catalogo.html         Catálogo de lugares
+├── lugar.html            Detalle de un lugar (lugar.html?id=1)
 ├── perfil.html           Mi Perfil
 ├── perfil-publico.html   Perfil de otro usuario (perfil-publico.html?u=usuario)
 ├── configuracion.html    Configura tu cuenta
@@ -44,7 +45,8 @@ the-spot-frontend/
     ├── config.js         API_URL del backend
     ├── api.js            fetch común, token JWT y utilidades
     ├── layout.js         Menú móvil y cerrar sesión
-    └── login.js, registro.js, feed.js, catalogo.js, perfil.js, perfil-publico.js, configuracion.js
+    └── login.js, registro.js, feed.js, catalogo.js, lugar.js, perfil.js, perfil-comun.js, perfil-publico.js,
+        configuracion.js, reportar.js
 ~~~
 
 ## Sesión
@@ -57,10 +59,11 @@ the-spot-frontend/
 |---|---|
 | login.html | `POST /api/sesiones` |
 | registro.html | `POST /api/usuarios` |
-| index.html | `GET /api/usuarios/me` |
+| index.html | `GET /api/usuarios/me`, `GET /api/resenas?seguidoPor=`, `GET /api/lugares`, `POST /api/resenas`, `POST /api/resenas/{id}/reportes` |
 | catalogo.html | `GET /api/categorias`, `GET /api/lugares?query=&categoria=&orden=` |
-| perfil.html | `GET /api/usuarios/me`, `GET /api/resenas?autor=`, `PATCH /api/resenas/{id}`, `DELETE /api/resenas/{id}` |
-| perfil-publico.html | `GET /api/usuarios/{username}` |
-| configuracion.html | `GET /api/usuarios/me`, `PATCH /api/usuarios/me` |
+| lugar.html | `GET /api/lugares/{id}`, `GET /api/resenas?lugarId=`, `POST /api/resenas`, `POST /api/resenas/{id}/reportes` |
+| perfil.html | `GET /api/usuarios/me`, `GET /api/resenas?autor=`, `GET /api/usuarios/{username}/seguidores`, `GET /api/usuarios/{username}/seguidos`, `DELETE /api/usuarios/me/seguidos/{username}`, `PATCH /api/resenas/{id}`, `DELETE /api/resenas/{id}` |
+| perfil-publico.html | `GET /api/usuarios/{username}`, `GET /api/resenas?autor=`, `GET /api/usuarios/{username}/seguidores`, `GET /api/usuarios/{username}/seguidos`, `PUT` y `DELETE /api/usuarios/me/seguidos/{username}`, `POST /api/resenas/{id}/reportes` |
+| configuracion.html | `GET /api/usuarios/me`, `PATCH /api/usuarios/me`, `PUT` y `DELETE /api/usuarios/me/foto` |
 
-Las reseñas del feed, el modal "Crear reseña", las estadísticas y listas de seguidores/seguidos, y el contenido del perfil público siguen con los datos de ejemplo que ya tenía el proyecto (pendiente del integrante 1).
+Todas las páginas consumen la API del backend; el feed, el modal "Crear reseña", las estadísticas, las listas de seguidores y seguidos y el perfil público ya no usan datos de ejemplo.
